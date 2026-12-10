@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1d3a">
+  <meta name="theme-color" content="#6f3fa4">
   <title>登录 | 华住会</title>
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/he_auth.css">
@@ -17,13 +17,14 @@
       <a class="he_auth__back" href="index.html" aria-label="返回首页">
         <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
       </a>
+      <span class="he_auth__topTitle">登录</span>
       <span class="he_auth__brand">华住会</span>
     </header>
 
     <section class="he_auth__hero">
-      <span class="he_auth__mark">华</span>
+      <span class="he_auth__mark" aria-hidden="true">华</span>
       <h1 class="he_auth__title">欢迎回来</h1>
-      <p class="he_auth__sub">登录后可收藏酒店、查看会员等级</p>
+      <p class="he_auth__sub">登录华住会，开启美好旅程</p>
     </section>
 
     <form class="he_auth__card" id="he_authForm" novalidate>
@@ -50,6 +51,29 @@
 
     <p class="he_auth__demo">演示账号：13800000001 / 123456</p>
   </div>
+
+  <nav class="he_bottomnav" aria-label="底部导航">
+    <a class="he_bottomnav__item" href="index.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg></span>
+      <span>推荐</span>
+    </a>
+    <a class="he_bottomnav__item" href="list.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-image"></use></svg></span>
+      <span>商城</span>
+    </a>
+    <a class="he_bottomnav__item" href="search.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-phone"></use></svg></span>
+      <span>服务</span>
+    </a>
+    <a class="he_bottomnav__item" href="brand.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-star"></use></svg></span>
+      <span>会员</span>
+    </a>
+    <a class="he_bottomnav__item" href="profile.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg></span>
+      <span>我的</span>
+    </a>
+  </nav>
 
   <div class="he_toast" id="he_toast" role="status"></div>
 

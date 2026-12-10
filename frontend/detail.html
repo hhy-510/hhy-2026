@@ -6,19 +6,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1d3a">
+  <meta name="theme-color" content="#6f3fa4">
   <title>酒店详情 | 华住会</title>
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/he_detail.css">
 </head>
 <body data-he-page="detail">
   <div class="he_app" id="he_detailApp">
+    <!-- 顶部导航 -->
+    <header class="he_topbar">
+      <a class="he_topbar__back" id="he_backLink" href="list.html" aria-label="返回列表">
+        <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
+      <h1 class="he_topbar__title">酒店详情</h1>
+      <span class="he_topbar__ghost" aria-hidden="true">
+        <svg class="he_icon"><use href="#he-icon-star"></use></svg>
+      </span>
+    </header>
+
     <!-- 封面 -->
     <div class="he_cover">
       <img class="he_cover__img" id="he_coverImg" src="images/he_img_hotel_room.jpg" alt="酒店封面">
-      <a class="he_cover__back" id="he_backLink" href="list.html" aria-label="返回列表">
-        <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
-      </a>
       <span class="he_cover__tier" id="he_coverTier">酒店</span>
     </div>
 
@@ -44,6 +52,10 @@
         </p>
         <p class="he_summary__desc" id="he_desc"></p>
         <div class="he_summary__tags" id="he_tags"></div>
+        <div class="he_promise">
+          <span class="he_promise__badge">安心订 贵即赔</span>
+          <span class="he_promise__text">降价了可以退 · 订贵了可以赔</span>
+        </div>
       </section>
 
       <!-- Tab 切换 -->
@@ -78,6 +90,14 @@
         <p>入住时间 14:00 后，退房时间 12:00 前；如需发票请联系前台。本页为课程演示项目，数据来自本地 MySQL。</p>
       </section>
     </main>
+
+    <footer class="he_footer">
+      <p class="he_footer__phone">
+        <svg class="he_icon" aria-hidden="true"><use href="#he-icon-phone"></use></svg>
+        客服电话 4008-121-121 · 24小时服务
+      </p>
+      <p class="he_footer__copy">何昊岩 · 24001010510 · 高级网页设计</p>
+    </footer>
 
     <!-- 底部固定操作栏 -->
     <div class="he_booking" id="he_bookingBar" hidden>

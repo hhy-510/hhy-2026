@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1d3a">
+  <meta name="theme-color" content="#6f3fa4">
   <title>我的 | 华住会</title>
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/he_profile.css">
@@ -14,7 +14,9 @@
 <body data-he-page="profile">
   <div class="he_app">
     <header class="he_topbar">
-      <span class="he_topbar__blank"></span>
+      <a class="he_topbar__back" href="index.html" aria-label="返回首页">
+        <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
       <h1 class="he_topbar__title">我的</h1>
       <button class="he_topbar__setting" id="he_settings" type="button" aria-label="设置">
         <svg class="he_icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -57,7 +59,7 @@
       <h2 class="he_guest__title">你还没有登录</h2>
       <p class="he_guest__desc">登录后可同步收藏酒店、查看会员等级与专属权益</p>
       <div class="he_guest__actions">
-        <a class="he_btn he_btn--gold" href="login.html?redirect=profile.html">登录</a>
+        <a class="he_btn he_btn--primary" href="login.html?redirect=profile.html">登录</a>
         <a class="he_btn he_btn--ghost" href="register.html">注册</a>
       </div>
     </section>
@@ -75,6 +77,37 @@
         <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
       </span>
     </a>
+
+    <!-- 会员特权 -->
+    <section class="he_section he_privilege" id="he_privilegeSection">
+      <div class="he_section__head">
+        <h2 class="he_section__title">会员特权</h2>
+        <a class="he_section__link" href="brand.html">会员频道 <span aria-hidden="true">›</span></a>
+      </div>
+      <p class="he_privilege__desc">会员频道全新升级，丰富权益等你挖掘</p>
+      <div class="he_privilege__grid">
+        <div class="he_privilege__item">
+          <span class="he_privilege__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-calendar"></use></svg></span>
+          <strong>延迟退房</strong>
+          <small>最晚 14:00 退房</small>
+        </div>
+        <div class="he_privilege__item">
+          <span class="he_privilege__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-star"></use></svg></span>
+          <strong>免费早餐</strong>
+          <small>会员专享双早</small>
+        </div>
+        <div class="he_privilege__item">
+          <span class="he_privilege__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-location"></use></svg></span>
+          <strong>积分兑换</strong>
+          <small>积分当钱花</small>
+        </div>
+        <div class="he_privilege__item">
+          <span class="he_privilege__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg></span>
+          <strong>房型升级</strong>
+          <small>视房态免费升级</small>
+        </div>
+      </div>
+    </section>
 
     <!-- 我的收藏 -->
     <section class="he_section" id="he_favSection" hidden>
@@ -106,6 +139,20 @@
       </a>
     </section>
 
+    <!-- 安心订 贵即赔 -->
+    <section class="he_card he_promise">
+      <span class="he_promise__icon">
+        <svg class="he_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5 19 6v5.5c0 4.3-3 7.3-7 9-4-1.7-7-4.7-7-9V6Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <div class="he_promise__body">
+        <strong>安心订 贵即赔</strong>
+        <p>官方渠道预订享低价保障，发现更低房价，入住后赔付差价，出行更安心。</p>
+      </div>
+    </section>
+
     <button class="he_logout" id="he_logout" type="button" hidden>退出登录</button>
 
     <footer class="he_footer">
@@ -115,19 +162,23 @@
 
   <nav class="he_bottomnav" aria-label="底部导航">
     <a class="he_bottomnav__item" href="index.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg>
-      <span>首页</span>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg></span>
+      <span>推荐</span>
     </a>
     <a class="he_bottomnav__item" href="list.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg>
-      <span>酒店</span>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-image"></use></svg></span>
+      <span>商城</span>
     </a>
     <a class="he_bottomnav__item" href="search.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg>
-      <span>搜索</span>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-phone"></use></svg></span>
+      <span>服务</span>
+    </a>
+    <a class="he_bottomnav__item" href="brand.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-star"></use></svg></span>
+      <span>会员</span>
     </a>
     <a class="he_bottomnav__item he_is-active" href="profile.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg></span>
       <span>我的</span>
     </a>
   </nav>

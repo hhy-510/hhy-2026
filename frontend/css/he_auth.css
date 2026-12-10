@@ -2,12 +2,15 @@
 姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
 */
 :root {
-  --he_navy: #0b1d3a;
+  --he_purple: #6f3fa4;
+  --he_purple-deep: #4e2b7a;
+  --he_purple-light: #8d5fc4;
+  --he_purple-soft: #f1eafb;
   --he_gold: #c9a35a;
-  --he_gold-deep: #a8823c;
-  --he_text: #16233b;
-  --he_muted: #7b869c;
-  --he_line: #e6ebf2;
+  --he_bg: #f5f5f7;
+  --he_text: #1f1b2e;
+  --he_muted: #8a8699;
+  --he_line: #efeff3;
   --he_radius: 14px;
 }
 
@@ -17,41 +20,60 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
   color: var(--he_text);
-  background: #08152b;
   line-height: 1.5;
+  background: #e6e6ec;
+  overflow-x: hidden;
 }
 
 button,
 input {
   font-family: inherit;
+  color: inherit;
 }
 
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 移动端容器 ---------- */
 .he_app--auth {
   position: relative;
   width: 100%;
   max-width: 480px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 0 20px 30px;
-  background:
-    radial-gradient(280px 200px at 88% 0%, rgba(201, 163, 90, 0.28), transparent 70%),
-    radial-gradient(300px 220px at 6% 22%, rgba(64, 112, 190, 0.28), transparent 72%),
-    linear-gradient(170deg, #16325c 0%, var(--he_navy) 52%, #071228 100%);
-  color: #fff;
-  overflow: hidden;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  padding-bottom: 96px;
+  background: var(--he_bg);
+  overflow-x: clip;
+  box-shadow: 0 0 40px rgba(40, 25, 70, 0.12);
+  animation: he_fadePage 0.45s ease both;
 }
 
-/* ---------- 顶部 ---------- */
+/* ---------- 白色顶部导航 ---------- */
 .he_auth__top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 56px;
-  padding-top: env(safe-area-inset-top);
+  height: calc(56px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 12px 0;
+  background: #fff;
+  border-bottom: 1px solid var(--he_line);
 }
 
 .he_auth__back {
@@ -60,13 +82,13 @@ input {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  transition: transform 0.2s;
+  color: var(--he_text);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .he_auth__back:active {
+  background: var(--he_purple-soft);
   transform: scale(0.94);
 }
 
@@ -75,53 +97,64 @@ input {
   transform: rotate(180deg);
 }
 
+.he_auth__topTitle {
+  position: absolute;
+  left: 50%;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transform: translateX(-50%);
+}
+
 .he_auth__brand {
-  font-size: 13px;
-  letter-spacing: 3px;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--he_purple);
 }
 
 /* ---------- 欢迎区 ---------- */
 .he_auth__hero {
-  padding: 22px 2px 24px;
-  animation: he_fadeUp 0.55s ease both;
+  padding: 26px 20px 18px;
+  animation: he_fadeUp 0.5s ease both;
 }
 
 .he_auth__mark {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 16px;
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 700;
-  color: #1c1405;
-  background: linear-gradient(135deg, #ecd7a7, var(--he_gold));
-  box-shadow: 0 10px 24px rgba(201, 163, 90, 0.35);
-  animation: he_float 4s ease-in-out infinite;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #fff;
+  background: linear-gradient(140deg, #8a5cc0, #5c2f8b);
+  box-shadow: 0 10px 22px rgba(111, 63, 164, 0.28);
 }
 
 .he_auth__title {
   margin-top: 16px;
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  color: var(--he_text);
 }
 
 .he_auth__sub {
   margin-top: 6px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--he_muted);
 }
 
 /* ---------- 表单卡片 ---------- */
 .he_auth__card {
-  padding: 20px 18px 16px;
-  border-radius: 18px;
+  margin: 0 12px;
+  padding: 18px 16px 16px;
+  border-radius: var(--he_radius);
   background: #fff;
-  color: var(--he_text);
-  box-shadow: 0 18px 40px rgba(3, 8, 20, 0.4);
-  animation: he_fadeUp 0.55s 0.08s ease both;
+  box-shadow: 0 2px 12px rgba(31, 27, 46, 0.05);
+  animation: he_fadeUp 0.5s 0.06s ease both;
 }
 
 .he_input {
@@ -134,42 +167,42 @@ input {
   display: block;
   margin-bottom: 6px;
   font-size: 12.5px;
-  color: #5d6a82;
+  color: #6c6779;
 }
 
 .he_input__field {
   width: 100%;
-  height: 46px;
+  height: 48px;
   padding: 0 14px;
-  border-radius: 11px;
-  border: 1px solid var(--he_line);
-  background: #f7f9fc;
-  font-size: 14.5px;
-  color: var(--he_text);
+  border: 1px solid transparent;
+  border-radius: 12px;
   outline: none;
-  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  background: #f6f6f9;
+  font-size: 15px;
+  color: var(--he_text);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
 .he_input__field::placeholder {
-  color: #aab3c3;
+  color: #b5b2c0;
 }
 
 .he_input__field:focus {
-  border-color: var(--he_gold);
+  border-color: #cdb6e8;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(201, 163, 90, 0.16);
+  box-shadow: 0 0 0 3px rgba(111, 63, 164, 0.12);
 }
 
 .he_input.he_is-invalid .he_input__field {
-  border-color: #cf6b5c;
-  background: #fff7f6;
+  border-color: #e0a397;
+  background: #fff8f7;
 }
 
 .he_input__error {
   display: none;
   margin-top: 4px;
   font-size: 11.5px;
-  color: #c0503f;
+  color: #cf5540;
 }
 
 .he_input.he_is-invalid .he_input__error {
@@ -181,7 +214,7 @@ input {
   min-height: 18px;
   margin: 4px 0 10px;
   font-size: 12px;
-  color: #c0503f;
+  color: #cf5540;
 }
 
 .he_form__error:empty {
@@ -190,20 +223,22 @@ input {
 
 .he_auth__submit {
   width: 100%;
-  height: 46px;
+  height: 48px;
   border: 0;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #241a06;
-  background: linear-gradient(135deg, #ecd7a7, var(--he_gold));
-  box-shadow: 0 10px 22px rgba(201, 163, 90, 0.32);
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, #8253bd 0%, #6a3a99 55%, #5a2d89 100%);
+  box-shadow: 0 10px 22px rgba(111, 63, 164, 0.3);
   cursor: pointer;
-  transition: transform 0.2s, opacity 0.2s;
+  transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
 }
 
 .he_auth__submit:active {
   transform: scale(0.98);
+  box-shadow: 0 5px 14px rgba(111, 63, 164, 0.26);
 }
 
 .he_auth__submit:disabled {
@@ -219,24 +254,82 @@ input {
 }
 
 .he_auth__switch a {
-  color: var(--he_gold-deep);
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 2px;
   font-weight: 600;
+  color: var(--he_purple);
   text-decoration: none;
-  border-bottom: 1px solid rgba(201, 163, 90, 0.5);
 }
 
 .he_auth__demo {
-  margin-top: 16px;
+  margin-top: 10px;
+  padding: 0 16px;
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--he_muted);
   text-align: center;
+}
+
+/* ---------- 底部导航 ---------- */
+.he_bottomnav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 45;
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid #ececf1;
+  backdrop-filter: blur(10px);
+  transform: translateX(-50%);
+}
+
+.he_bottomnav__item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 56px;
+  font-size: 11px;
+  color: #8b8b96;
+  text-decoration: none;
+}
+
+.he_bottomnav__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 21px;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.he_bottomnav__item:active .he_bottomnav__icon {
+  transform: scale(0.9);
+}
+
+.he_bottomnav__item.he_is-active {
+  font-weight: 600;
+  color: var(--he_purple);
+}
+
+.he_bottomnav__item.he_is-active .he_bottomnav__icon {
+  color: #fff;
+  background: linear-gradient(140deg, #8a5cc0, #5c2f8b);
+  box-shadow: 0 6px 14px rgba(111, 63, 164, 0.35);
 }
 
 /* ---------- 提示条 ---------- */
 .he_toast {
   position: fixed;
   left: 50%;
-  bottom: 40px;
+  bottom: 92px;
   z-index: 60;
   max-width: 320px;
   padding: 10px 16px;
@@ -244,7 +337,7 @@ input {
   font-size: 13px;
   color: #fff;
   text-align: center;
-  background: rgba(11, 29, 58, 0.92);
+  background: rgba(31, 31, 36, 0.92);
   transform: translate(-50%, 10px);
   opacity: 0;
   pointer-events: none;
@@ -256,10 +349,22 @@ input {
   transform: translate(-50%, 0);
 }
 
+/* ---------- 动画 ---------- */
+@keyframes he_fadePage {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes he_fadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -276,12 +381,10 @@ input {
   }
 }
 
-@keyframes he_float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
+@media (prefers-reduced-motion: reduce) {
+  .he_app--auth,
+  .he_auth__hero,
+  .he_auth__card {
+    animation: none;
   }
 }

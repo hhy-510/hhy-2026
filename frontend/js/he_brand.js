@@ -6,13 +6,25 @@
   'use strict';
 
   var heGroupsBox = document.getElementById('he_brandGroups');
-  var HE_TIER_ORDER = ['经济型', '中档', '中高档', '高档', '奢华'];
+  var HE_TIER_ORDER = ['奢华', '高档', '中高档', '中档', '经济型'];
+  // 分组展示名（接口返回的档次值 -> 页面分组名），跳转仍使用接口原始值
+  var HE_TIER_LABEL = {
+    '奢华': '奢华',
+    '高档': '高档',
+    '中高档': '精选',
+    '中档': '中档',
+    '经济型': '国民'
+  };
 
   function heEscape(heText) {
     var heMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     return String(heText == null ? '' : heText).replace(/[&<>"']/g, function (heChar) {
       return heMap[heChar];
     });
+  }
+
+  function heTierLabel(heTier) {
+    return HE_TIER_LABEL[heTier] || heTier;
   }
 
   function heBrandCard(heItem) {
@@ -25,7 +37,7 @@
           '<svg class="he_icon" aria-hidden="true"><use href="#' + heIcon + '"></use></svg>' +
         '</span>' +
         '<span class="he_brandcard__name">' + heEscape(heItem.he_name) + '</span>' +
-        '<span class="he_brandcard__tier">' + heEscape(heTier) + '</span>' +
+        '<span class="he_brandcard__tier">' + heEscape(heTierLabel(heTier)) + '</span>' +
         '<span class="he_brandcard__desc">' + heEscape(heItem.he_desc) + '</span>' +
         '<span class="he_brandcard__more">查看该档次酒店' +
           '<svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>' +
@@ -66,9 +78,10 @@
         return Number(heA.he_sort) - Number(heB.he_sort);
       });
       return (
-        '<section class="he_group" style="animation-delay:' + (heIndex * 0.06).toFixed(2) + 's">' +
+        '<section class="he_group' + (heBrands.length === 1 ? ' he_group--single' : '') +
+          '" style="animation-delay:' + (heIndex * 0.06).toFixed(2) + 's">' +
           '<div class="he_group__head">' +
-            '<h2 class="he_group__title">' + heEscape(heTier) + '</h2>' +
+            '<h2 class="he_group__title">' + heEscape(heTierLabel(heTier)) + '</h2>' +
             '<span class="he_group__count">' + heBrands.length + ' 个品牌</span>' +
           '</div>' +
           '<div class="he_group__grid">' + heBrands.map(heBrandCard).join('') + '</div>' +

@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1d3a">
+  <meta name="theme-color" content="#6f3fa4">
   <title>AI 搜索 | 华住会</title>
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/he_search.css">
@@ -18,11 +18,13 @@
         <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
       </a>
       <h1 class="he_topbar__title">AI 搜索</h1>
-      <span class="he_topbar__blank"></span>
+      <span class="he_topbar__ghost" aria-hidden="true">
+        <svg class="he_icon"><use href="#he-icon-star"></use></svg>
+      </span>
     </header>
 
     <section class="he_searchbox">
-      <p class="he_searchbox__kicker">用一句话描述你的住宿需求</p>
+      <p class="he_searchbox__kicker">快速预订 · 智能匹配</p>
       <form class="he_searchbar" id="he_searchForm" autocomplete="off">
         <svg class="he_icon he_searchbar__icon" aria-hidden="true"><use href="#he-icon-search"></use></svg>
         <input class="he_searchbar__input" id="he_searchInput" type="text"
@@ -46,23 +48,35 @@
         <p class="he_listTip">AI 会先解析你的条件，再为你匹配酒店</p>
       </div>
     </main>
+
+    <footer class="he_footer">
+      <p class="he_footer__phone">
+        <svg class="he_icon" aria-hidden="true"><use href="#he-icon-phone"></use></svg>
+        客服电话 4008-121-121 · 24小时服务
+      </p>
+      <p class="he_footer__copy">何昊岩 · 24001010510 · 高级网页设计</p>
+    </footer>
   </div>
 
   <nav class="he_bottomnav" aria-label="底部导航">
     <a class="he_bottomnav__item" href="index.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg>
-      <span>首页</span>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg></span>
+      <span>推荐</span>
     </a>
     <a class="he_bottomnav__item" href="list.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg>
-      <span>酒店</span>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-image"></use></svg></span>
+      <span>商城</span>
     </a>
     <a class="he_bottomnav__item he_is-active" href="search.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg>
-      <span>搜索</span>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-phone"></use></svg></span>
+      <span>服务</span>
+    </a>
+    <a class="he_bottomnav__item" href="brand.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-star"></use></svg></span>
+      <span>会员</span>
     </a>
     <a class="he_bottomnav__item" href="profile.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg></span>
       <span>我的</span>
     </a>
   </nav>
