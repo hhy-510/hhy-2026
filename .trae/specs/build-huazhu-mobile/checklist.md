@@ -1,0 +1,27 @@
+# Checklist
+
+- [ ] 数据库 `he_huazhu` 中存在扩展后的 `he_hotel`、新增的 `he_brand`、`he_user`、`he_favorite` 表，且每表测试数据 ≥8 条
+- [ ] `backend/he_database.md` 可按顺序完整重建全部表与测试数据
+- [ ] 注册/登录接口使用 bcrypt 哈希与 JWT，未带 token 访问受限接口返回 `{ code: 401 }`
+- [ ] `GET /api/hotels` 返回分页结构 `{ total, page, list }`，支持城市/关键词/档次筛选
+- [ ] 无浏览记录时列表按评分与新店排序（冷启动兜底正常）
+- [ ] 有会话浏览记录时列表排序变化，且卡片出现可解释推荐理由
+- [ ] `GET /api/hotels/:id` 详情接口返回信息量多于列表（含设施、房型）
+- [ ] `POST /api/ai/parse-query` 返回 `{ city, brand_tier, keywords, checkin_date }` 结构化 JSON
+- [ ] AI 接口 Key 仅存在于 `backend/.env`，前端请求与源码中无任何密钥
+- [ ] AI 服务异常时接口降级为本地规则解析且不影响页面演示
+- [ ] `index.html` 为移动端华住会首页：轮播、自然语言搜索框、品牌入口、推荐酒店、更多页面入口均可见
+- [ ] 首页「更多页面」可进入 `database.html`、`hotels.html`、`news.html`、`gallery.html`，旧功能不回归
+- [ ] `list.html` 支持筛选、搜索防抖、滚动吸顶与分页，移动端无横向滚动
+- [ ] `detail.html?id=` 正常渲染详情，非法/缺失 id 有错误提示
+- [ ] `login.html`、`register.html` 具备表单校验与提交反馈，登录态刷新后保持
+- [ ] `profile.html` 展示用户信息、收藏列表、退出登录，且**含管理端入口链接**指向 `admin/index.html`
+- [ ] `search.html` 展示 AI 解析标签与关键词搜索，能跳转/联动列表结果
+- [ ] `brand.html` 展示华住品牌矩阵（经济型至奢华）
+- [ ] 后台三实体均支持列表、搜索、分页、新增、编辑、删除
+- [ ] 未登录访问后台页面或管理接口时被拦截并跳转登录页
+- [ ] 仪表盘使用 ECharts，品牌档次饼图与近 7 天收藏趋势图数据来自 `/api/admin/stat/overview`，后台增删数据后图表随之变化
+- [ ] 页面覆盖 ≥6 个 JS 效果与 ≥3 类动画（transition / animation / Canvas）
+- [ ] 所有新增 CSS/JS 命名以 `he_` 开头，文件头含姓名/学号/时间/大模型注释块
+- [ ] `backend/he_interface.md` 与 `hehaoyan_prompt.md` 已追加本次全部接口与指令记录
+- [ ] `readme.md` 已更新页面清单与运行方式，项目可 `start.bat` 一键启动并访问 http://localhost:510

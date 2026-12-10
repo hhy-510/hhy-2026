@@ -2,12 +2,12 @@
 姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
 -->
 
-# 星轨摄影社区
+# 华住会
 
 - 学号：24001010510
 - 姓名：何昊岩
-- 项目类别：自选
-- 项目名称：星轨摄影社区（校园摄影作品分享与活动交流平台）
+- 项目类别：模仿
+- 项目名称：华住会（华住集团会员服务平台：酒店预订、会员权益、积分兑换）
 
 ## 技术栈
 
@@ -38,6 +38,34 @@
     ├── he_interface.md     # 接口记录
     └── he_database.md      # 数据库变更记录
 ```
+
+## 素材说明
+
+- 图标：`frontend/fonts/iconfont.js` + `iconfont.css`（Symbol 方式，本地图标集，含首页、数据库、酒店、新闻、图片等 13 个图标）
+- 图片：`frontend/images/` 为从 Wikimedia Commons 下载的主题图片（酒店大堂、酒店客房、上海外滩、广州夜景），文件名均为英文且语义明确
+- `frontend/images/gallery/` 为本地绘制的 SVG 插图，供图文列表页使用
+
+## 页面清单（移动端）
+
+| 页面 | 文件 | 说明 |
+| --- | --- | --- |
+| 首页 | `frontend/index.html` | 轮播、AI 自然语言搜索、品牌入口、推荐酒店、更多页面入口 |
+| 酒店列表 | `frontend/list.html` | 城市/档次筛选、关键词防抖搜索、分页、推荐理由 |
+| 酒店详情 | `frontend/detail.html?id=1` | 房型/设施/评价 Tab、收藏、预订提示 |
+| AI 搜索 | `frontend/search.html` | 解析标签展示 + 关键词搜索 |
+| 登录 / 注册 | `frontend/login.html`、`register.html` | 表单校验、JWT 登录态 |
+| 我的 | `frontend/profile.html` | 用户信息、收藏、**管理端入口** |
+| 品牌矩阵 | `frontend/brand.html` | 经济型至奢华品牌介绍 |
+| 后台管理 | `frontend/admin/index.html` | 仪表盘（ECharts）、酒店/品牌/用户管理 |
+| 技术演示页 | `database.html`、`hotels.html`、`news.html`、`gallery.html` | 阶段一页面，保留可访问 |
+
+## 演示账号
+
+- 手机号：`13800000001`，密码：`123456`（后台管理使用同一账号登录）
+
+## AI 配置
+
+- 硅基流动 Key 写入 `backend/.env` 的 `SILICONFLOW_API_KEY`；未配置时 `/api/ai/parse-query` 自动降级为本地规则解析，页面功能不受影响。
 
 ## 本地运行
 
