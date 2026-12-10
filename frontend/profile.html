@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1d3a">
+  <title>我的 | 华住会</title>
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <link rel="stylesheet" href="css/he_profile.css">
+</head>
+<body data-he-page="profile">
+  <div class="he_app">
+    <header class="he_topbar">
+      <span class="he_topbar__blank"></span>
+      <h1 class="he_topbar__title">我的</h1>
+      <button class="he_topbar__setting" id="he_settings" type="button" aria-label="设置">
+        <svg class="he_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <path d="M12 3.5v2.2M12 18.3v2.2M4.6 7.6l1.9 1.1M17.5 15.3l1.9 1.1M4.6 16.4l1.9-1.1M17.5 8.7l1.9-1.1"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 已登录 -->
+    <section class="he_user" id="he_userCard" hidden>
+      <div class="he_user__head">
+        <span class="he_user__avatar" id="he_avatar">华</span>
+        <div class="he_user__info">
+          <h2 class="he_user__name" id="he_nickname">华住会员</h2>
+          <p class="he_user__level"><span class="he_user__badge" id="he_level">银卡</span><span id="he_phone">—</span></p>
+        </div>
+      </div>
+      <div class="he_user__stats">
+        <div class="he_user__stat">
+          <strong id="he_favCount">0</strong>
+          <span>收藏酒店</span>
+        </div>
+        <div class="he_user__stat">
+          <strong id="he_points">0</strong>
+          <span>积分（演示）</span>
+        </div>
+        <div class="he_user__stat">
+          <strong>1</strong>
+          <span>待入住</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 未登录 -->
+    <section class="he_guest" id="he_guestCard" hidden>
+      <span class="he_guest__avatar">
+        <svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg>
+      </span>
+      <h2 class="he_guest__title">你还没有登录</h2>
+      <p class="he_guest__desc">登录后可同步收藏酒店、查看会员等级与专属权益</p>
+      <div class="he_guest__actions">
+        <a class="he_btn he_btn--gold" href="login.html?redirect=profile.html">登录</a>
+        <a class="he_btn he_btn--ghost" href="register.html">注册</a>
+      </div>
+    </section>
+
+    <!-- 管理端入口 -->
+    <a class="he_admin" href="admin/index.html" target="_blank" rel="noopener">
+      <span class="he_admin__icon">
+        <svg class="he_icon" aria-hidden="true"><use href="#he-icon-database"></use></svg>
+      </span>
+      <span class="he_admin__text">
+        <strong>管理端入口</strong>
+        <small>酒店 / 品牌 / 新闻数据管理后台</small>
+      </span>
+      <span class="he_admin__arrow">
+        <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </span>
+    </a>
+
+    <!-- 我的收藏 -->
+    <section class="he_section" id="he_favSection" hidden>
+      <div class="he_section__head">
+        <h2 class="he_section__title">我的收藏</h2>
+        <span class="he_section__count" id="he_favCountText">0 家</span>
+      </div>
+      <div id="he_favList">
+        <p class="he_tip">加载中…</p>
+      </div>
+    </section>
+
+    <!-- 功能入口 -->
+    <section class="he_section">
+      <a class="he_cell" href="list.html">
+        <span class="he_cell__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg></span>
+        <span class="he_cell__text">浏览全部酒店</span>
+        <svg class="he_icon he_cell__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
+      <a class="he_cell" href="search.html">
+        <span class="he_cell__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg></span>
+        <span class="he_cell__text">AI 智能搜索</span>
+        <svg class="he_icon he_cell__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
+      <a class="he_cell" href="brand.html">
+        <span class="he_cell__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-star"></use></svg></span>
+        <span class="he_cell__text">品牌矩阵</span>
+        <svg class="he_icon he_cell__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
+    </section>
+
+    <button class="he_logout" id="he_logout" type="button" hidden>退出登录</button>
+
+    <footer class="he_footer">
+      <p>何昊岩 · 24001010510 · 高级网页设计</p>
+    </footer>
+  </div>
+
+  <nav class="he_bottomnav" aria-label="底部导航">
+    <a class="he_bottomnav__item" href="index.html">
+      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg>
+      <span>首页</span>
+    </a>
+    <a class="he_bottomnav__item" href="list.html">
+      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg>
+      <span>酒店</span>
+    </a>
+    <a class="he_bottomnav__item" href="search.html">
+      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg>
+      <span>搜索</span>
+    </a>
+    <a class="he_bottomnav__item he_is-active" href="profile.html">
+      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <div class="he_toast" id="he_toast" role="status"></div>
+
+  <script src="fonts/iconfont.js"></script>
+  <script src="js/he_profile.js"></script>
+</body>
+</html>

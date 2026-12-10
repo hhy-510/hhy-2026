@@ -1,0 +1,178 @@
+/*
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+*/
+.he_main--center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 48px;
+}
+
+.he_db {
+  width: min(560px, 100%);
+  padding: 38px 36px 32px;
+  border: 1px solid var(--he_line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 60px rgba(3, 7, 18, 0.45);
+}
+
+.he_db__head {
+  margin-bottom: 28px;
+}
+
+.he_db__head .he_hero__eyebrow {
+  margin-bottom: 14px;
+}
+
+.he_db__title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.he_db__desc {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--he_text-dim);
+}
+
+.he_db__form {
+  display: grid;
+  gap: 18px;
+}
+
+.he_db__field {
+  display: grid;
+  gap: 8px;
+}
+
+.he_db__label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--he_text-dim);
+}
+
+.he_db__input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--he_line);
+  border-radius: 12px;
+  background: rgba(8, 13, 27, 0.65);
+  color: var(--he_text);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.he_db__input::placeholder {
+  color: rgba(147, 160, 189, 0.55);
+}
+
+.he_db__input:focus {
+  border-color: rgba(79, 216, 232, 0.65);
+  box-shadow: 0 0 0 3px rgba(79, 216, 232, 0.12);
+}
+
+.he_db__submit {
+  margin-top: 6px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #041018;
+  background: linear-gradient(120deg, var(--he_cyan), var(--he_violet));
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.he_db__submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(79, 216, 232, 0.24);
+}
+
+.he_db__submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.he_db__status {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--he_line);
+  border-radius: 14px;
+  background: rgba(8, 13, 27, 0.55);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.he_db__statusMark {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--he_text-dim);
+  border: 1px solid currentColor;
+}
+
+.he_db__statusBody {
+  display: grid;
+  gap: 4px;
+}
+
+.he_db__statusText {
+  color: var(--he_text-dim);
+}
+
+.he_db__statusDetail {
+  font-size: 12px;
+  color: var(--he_text-dim);
+  letter-spacing: 0.06em;
+}
+
+.he_db__status--success {
+  border-color: rgba(72, 214, 155, 0.45);
+  background: rgba(72, 214, 155, 0.08);
+}
+
+.he_db__status--success .he_db__statusMark,
+.he_db__status--success .he_db__statusText {
+  color: #48d69b;
+}
+
+.he_db__status--error {
+  border-color: rgba(255, 107, 129, 0.45);
+  background: rgba(255, 107, 129, 0.08);
+}
+
+.he_db__status--error .he_db__statusMark,
+.he_db__status--error .he_db__statusText {
+  color: #ff6b81;
+}
+
+.he_db__status--loading .he_db__statusMark {
+  color: var(--he_cyan);
+  border-color: var(--he_cyan);
+}
+
+@media (max-width: 640px) {
+  .he_db {
+    padding: 26px 20px 24px;
+    border-radius: 18px;
+  }
+
+  .he_db__title {
+    font-size: 24px;
+  }
+}

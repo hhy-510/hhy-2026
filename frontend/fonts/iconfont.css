@@ -1,0 +1,14 @@
+/*
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+*/
+/* iconfont 基础样式（Symbol 方式，配合 fonts/iconfont.js 使用） */
+.he_icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.125em;
+}

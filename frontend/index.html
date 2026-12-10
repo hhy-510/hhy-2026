@@ -5,80 +5,175 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>星轨摄影社区 | 何昊岩 24001010510</title>
-  <link rel="stylesheet" href="css/he_index.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1d3a">
+  <title>首页 | 华住会</title>
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <link rel="stylesheet" href="css/he_home.css">
 </head>
-<body>
-  <!-- canvas 星空背景动画 -->
-  <canvas id="he_starfield" class="he_starfield"></canvas>
-  <div class="he_glow he_glow--cyan" aria-hidden="true"></div>
-  <div class="he_glow he_glow--violet" aria-hidden="true"></div>
+<body data-he-page="home">
+  <div class="he_app">
+    <!-- 顶部深蓝区：品牌栏 + 轮播 + 自然语言搜索（canvas 星空背景） -->
+    <section class="he_hero">
+      <canvas id="he_starfield" class="he_starfield" aria-hidden="true"></canvas>
 
-  <div class="he_page">
-    <header class="he_header">
-      <a class="he_logo" href="index.html">
-        <span class="he_logo__mark">何</span>
-        <span class="he_logo__text">
-          <span class="he_logo__title">星轨摄影社区</span>
-          <span class="he_logo__sub">STARRY TRAIL · CAMPUS PHOTOGRAPHY</span>
-        </span>
-      </a>
+      <header class="he_brandbar">
+        <a class="he_brandbar__logo" href="index.html">
+          <span class="he_brandbar__mark">华</span>
+          <span>
+            <span class="he_brandbar__title">华住会</span>
+            <span class="he_brandbar__sub">H REWARDS</span>
+          </span>
+        </a>
+        <a class="he_brandbar__btn" href="search.html" aria-label="搜索">
+          <svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg>
+        </a>
+      </header>
 
-      <div class="he_profile">
-        <span class="he_profile__item"><em>姓名</em>何昊岩</span>
-        <span class="he_profile__item"><em>学号</em>24001010510</span>
-        <span class="he_profile__item he_profile__item--tag"><em>项目类别</em>自选</span>
-      </div>
-    </header>
-
-    <main class="he_main">
-      <section class="he_hero">
-        <p class="he_hero__eyebrow">HIGH-LEVEL WEB DESIGN · 课程项目</p>
-        <h1 class="he_hero__title">把夜空<span>装进</span>页面</h1>
-        <p class="he_hero__desc">
-          星轨摄影社区是一个面向校园摄影爱好者的作品分享与活动交流平台。
-          本页为项目首页，集中展示项目信息与所有已完成页面的导航入口。
-        </p>
-      </section>
-
-      <nav class="he_nav" aria-label="已完成页面导航">
-        <div class="he_nav__head">
-          <h2 class="he_nav__title">页面导航</h2>
-          <span class="he_nav__count">已完成 <strong id="he_pageCount">1</strong> 个页面</span>
-        </div>
-
-        <ul class="he_nav__list">
-          <li>
-            <a class="he_nav__link" href="index.html">
-              <span class="he_nav__index">01</span>
-              <span class="he_nav__body">
-                <span class="he_nav__name">首页 <span class="he_nav__badge">当前页</span></span>
-                <span class="he_nav__desc">项目总览 · 信息展示 · 页面导航入口</span>
-              </span>
-              <span class="he_nav__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <div class="he_nav__link he_nav__link--disabled">
-              <span class="he_nav__index">··</span>
-              <span class="he_nav__body">
-                <span class="he_nav__name">更多页面开发中</span>
-                <span class="he_nav__desc">新页面完成后将在此处追加超链接入口</span>
-              </span>
-              <span class="he_nav__arrow" aria-hidden="true">···</span>
+      <div class="he_carousel" id="he_carousel">
+        <div class="he_carousel__track" id="he_carouselTrack">
+          <div class="he_carousel__slide">
+            <img src="images/he_img_hotel_lobby.jpg" alt="酒店大堂">
+            <div class="he_carousel__mask">
+              <span class="he_carousel__kicker">MEMBER PRIVILEGE</span>
+              <strong class="he_carousel__title">会员专享价，入住即享积分</strong>
             </div>
-          </li>
-        </ul>
-      </nav>
-    </main>
+          </div>
+          <div class="he_carousel__slide">
+            <img src="images/he_img_shanghai_bund.jpg" alt="上海外滩">
+            <div class="he_carousel__mask">
+              <span class="he_carousel__kicker">CITY LANDMARK</span>
+              <strong class="he_carousel__title">住进城市地标，看外滩夜色</strong>
+            </div>
+          </div>
+          <div class="he_carousel__slide">
+            <img src="images/he_img_hotel_room.jpg" alt="酒店客房">
+            <div class="he_carousel__mask">
+              <span class="he_carousel__kicker">QUALITY ROOM</span>
+              <strong class="he_carousel__title">品质客房，睡进旅途每一晚</strong>
+            </div>
+          </div>
+          <div class="he_carousel__slide">
+            <img src="images/he_img_guangzhou_night.jpg" alt="广州夜景">
+            <div class="he_carousel__mask">
+              <span class="he_carousel__kicker">NIGHT VIEW</span>
+              <strong class="he_carousel__title">江景与夜色，同框入梦</strong>
+            </div>
+          </div>
+        </div>
+        <div class="he_carousel__dots" id="he_carouselDots"></div>
+      </div>
+
+      <form class="he_ai" id="he_aiForm" autocomplete="off">
+        <input class="he_ai__input" id="he_aiInput" type="text"
+               placeholder="试试：杭州出差，想住西湖附近" aria-label="自然语言搜索">
+        <button class="he_ai__btn" id="he_aiBtn" type="submit">解析</button>
+      </form>
+
+      <div class="he_aiTags" id="he_aiTags"></div>
+      <p class="he_ai__tip" id="he_aiTip"></p>
+
+      <div class="he_aiActions">
+        <button class="he_btn he_btn--gold" id="he_aiSearch" type="button">搜索这些条件</button>
+        <button class="he_btn he_btn--ghost" id="he_aiReset" type="button">清空</button>
+      </div>
+    </section>
+
+    <!-- 品牌快捷入口 -->
+    <section class="he_section">
+      <div class="he_section__head">
+        <h2 class="he_section__title">品牌矩阵</h2>
+        <a class="he_section__more" href="brand.html">全部品牌
+          <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+        </a>
+      </div>
+      <div class="he_brands" id="he_brandList">
+        <span class="he_listTip">品牌加载中…</span>
+      </div>
+    </section>
+
+    <!-- 为你推荐 -->
+    <section class="he_section">
+      <div class="he_section__head">
+        <h2 class="he_section__title">为你推荐</h2>
+        <a class="he_section__more" href="list.html">全部酒店
+          <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+        </a>
+      </div>
+      <div id="he_recommendList">
+        <p class="he_listTip">正在为你挑选酒店…</p>
+      </div>
+    </section>
+
+    <!-- 更多页面 -->
+    <section class="he_section">
+      <div class="he_section__head">
+        <h2 class="he_section__title">更多页面</h2>
+      </div>
+      <a class="he_more__item" href="database.html">
+        <span class="he_more__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-database"></use></svg></span>
+        <span class="he_more__text">
+          <span class="he_more__name">数据库连接</span>
+          <span class="he_more__desc">测试 MySQL 连接状态</span>
+        </span>
+        <svg class="he_icon he_more__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
+      <a class="he_more__item" href="hotels.html">
+        <span class="he_more__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg></span>
+        <span class="he_more__text">
+          <span class="he_more__name">酒店列表（接口演示）</span>
+          <span class="he_more__desc">按城市与关键词查询酒店</span>
+        </span>
+        <svg class="he_icon he_more__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
+      <a class="he_more__item" href="news.html">
+        <span class="he_more__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-news"></use></svg></span>
+        <span class="he_more__text">
+          <span class="he_more__name">科技新闻</span>
+          <span class="he_more__desc">数据库中的新闻列表</span>
+        </span>
+        <svg class="he_icon he_more__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
+      <a class="he_more__item" href="gallery.html">
+        <span class="he_more__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-image"></use></svg></span>
+        <span class="he_more__text">
+          <span class="he_more__name">图文列表</span>
+          <span class="he_more__desc">本地 SVG 插图的图文数据</span>
+        </span>
+        <svg class="he_icon he_more__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+      </a>
+    </section>
 
     <footer class="he_footer">
-      <span>何昊岩 · 24001010510</span>
-      <span>© 2026 星轨摄影社区</span>
+      <p>何昊岩 · 24001010510 · 高级网页设计</p>
+      <p>© 2026 华住会 移动端演示</p>
     </footer>
   </div>
 
+  <!-- 底部导航 -->
+  <nav class="he_bottomnav" aria-label="底部导航">
+    <a class="he_bottomnav__item he_is-active" href="index.html">
+      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg>
+      <span>首页</span>
+    </a>
+    <a class="he_bottomnav__item" href="list.html">
+      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg>
+      <span>酒店</span>
+    </a>
+    <a class="he_bottomnav__item" href="search.html">
+      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg>
+      <span>搜索</span>
+    </a>
+    <a class="he_bottomnav__item" href="profile.html">
+      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <div class="he_toast" id="he_toast" role="status"></div>
+
+  <script src="fonts/iconfont.js"></script>
   <script src="js/he_starfield.js"></script>
+  <script src="js/he_home.js"></script>
 </body>
 </html>

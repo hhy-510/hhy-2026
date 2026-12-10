@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>品牌管理 | 华住会后台管理</title>
+  <link rel="stylesheet" href="css/he_admin.css">
+</head>
+<body class="he_admin">
+  <div class="he_layout">
+    <aside class="he_sidebar">
+      <a class="he_sidebar__brand" href="index.html">
+        <span class="he_sidebar__mark">华</span>
+        <span class="he_sidebar__brandText">
+          <strong>华住会</strong>
+          <em>ADMIN CONSOLE</em>
+        </span>
+      </a>
+
+      <nav class="he_nav">
+        <a class="he_nav__link" href="index.html" data-he-page="dashboard"><span class="he_nav__icon">▤</span><span class="he_nav__text">仪表盘</span></a>
+        <a class="he_nav__link" href="hotels.html" data-he-page="hotels"><span class="he_nav__icon">▦</span><span class="he_nav__text">酒店管理</span></a>
+        <a class="he_nav__link" href="brands.html" data-he-page="brands"><span class="he_nav__icon">◈</span><span class="he_nav__text">品牌管理</span></a>
+        <a class="he_nav__link" href="users.html" data-he-page="users"><span class="he_nav__icon">◉</span><span class="he_nav__text">用户管理</span></a>
+      </nav>
+
+      <div class="he_sidebar__foot">
+        <p>何昊岩 · 24001010510</p>
+        <p>高级网页设计 · 课程项目</p>
+      </div>
+    </aside>
+
+    <div class="he_main">
+      <header class="he_topbar">
+        <div>
+          <h1 class="he_topbar__title">品牌管理</h1>
+          <p class="he_topbar__sub">华住会 · 后台管理</p>
+        </div>
+        <div class="he_topbar__actions">
+          <span class="he_topbar__user" id="he_adminUser">管理员</span>
+          <a class="he_btn he_btn--ghost he_btn--sm" href="../index.html">返回前台</a>
+          <button class="he_btn he_btn--ghost he_btn--sm" type="button" id="he_logoutBtn">退出登录</button>
+        </div>
+      </header>
+
+      <main class="he_content">
+        <div class="he_toolbar">
+          <div class="he_toolbar__left">
+            <input class="he_input he_search" id="he_keyword" type="search" placeholder="搜索品牌名称 / 档次">
+          </div>
+          <div class="he_toolbar__right">
+            <button class="he_btn he_btn--primary" id="he_addBtn" type="button">+ 新增品牌</button>
+          </div>
+        </div>
+
+        <div class="he_table-wrap">
+          <table class="he_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>品牌名称</th>
+                <th>档次</th>
+                <th>图标类名</th>
+                <th>排序</th>
+                <th>品牌简介</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="he_brandBody">
+              <tr><td colspan="7" class="he_empty">正在加载品牌数据…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="he_pager" id="he_pager"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑品牌弹窗 -->
+  <div class="he_modal" id="he_brandModal">
+    <div class="he_modal__dialog">
+      <div class="he_modal__head">
+        <h2 class="he_modal__title" id="he_modalTitle">新增品牌</h2>
+        <button class="he_modal__close" type="button" data-he-close>✕</button>
+      </div>
+      <form class="he_modal__body" id="he_brandForm">
+        <div class="he_form">
+          <label class="he_field">
+            <span class="he_field__label">品牌名称 <em>*</em></span>
+            <input class="he_input" name="he_name" required maxlength="30" placeholder="如：汉庭">
+          </label>
+          <label class="he_field">
+            <span class="he_field__label">品牌档次 <em>*</em></span>
+            <select class="he_select" name="he_tier" required>
+              <option value="">请选择档次</option>
+              <option value="经济型">经济型</option>
+              <option value="中档">中档</option>
+              <option value="中高档">中高档</option>
+              <option value="高档">高档</option>
+              <option value="奢华">奢华</option>
+            </select>
+          </label>
+          <label class="he_field">
+            <span class="he_field__label">图标类名</span>
+            <input class="he_input" name="he_logo" maxlength="40" placeholder="如：he-icon-hotel">
+          </label>
+          <label class="he_field">
+            <span class="he_field__label">排序值（越小越靠前）</span>
+            <input class="he_input" name="he_sort" type="number" min="0" step="1" placeholder="如：1">
+          </label>
+          <label class="he_field he_field--full">
+            <span class="he_field__label">品牌简介</span>
+            <textarea class="he_textarea" name="he_desc" maxlength="200" placeholder="一句话介绍品牌定位与特色"></textarea>
+          </label>
+        </div>
+      </form>
+      <div class="he_modal__foot">
+        <button class="he_btn he_btn--ghost" type="button" data-he-close>取消</button>
+        <button class="he_btn he_btn--primary" type="button" id="he_saveBtn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/he_admin_common.js"></script>
+  <script src="js/he_admin_brands.js"></script>
+</body>
+</html>

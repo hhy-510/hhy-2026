@@ -1,0 +1,22 @@
+<!-- 姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="西安城墙">
+  <defs>
+    <linearGradient id="he_g8_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2418"/>
+      <stop offset="1" stop-color="#8a5a34"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#he_g8_sky)"/>
+  <circle cx="200" cy="140" r="56" fill="#ffcf8e" opacity="0.55"/>
+  <rect x="0" y="330" width="800" height="170" fill="#221710"/>
+  <rect x="40" y="290" width="720" height="50" fill="#3a271a"/>
+  <rect x="60" y="255" width="46" height="40" fill="#3a271a"/>
+  <rect x="150" y="255" width="46" height="40" fill="#3a271a"/>
+  <rect x="240" y="255" width="46" height="40" fill="#3a271a"/>
+  <rect x="330" y="255" width="46" height="40" fill="#3a271a"/>
+  <rect x="420" y="255" width="46" height="40" fill="#3a271a"/>
+  <rect x="510" y="255" width="46" height="40" fill="#3a271a"/>
+  <rect x="600" y="255" width="46" height="40" fill="#3a271a"/>
+  <rect x="690" y="255" width="46" height="40" fill="#3a271a"/>
+  <rect x="340" y="340" width="120" height="160" fill="#160f0a"/>
+</svg>

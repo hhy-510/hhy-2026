@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 | 华住会</title>
+  <link rel="stylesheet" href="css/he_index.css">
+  <link rel="stylesheet" href="css/he_database.css">
+</head>
+<body>
+  <canvas id="he_starfield" class="he_starfield"></canvas>
+  <div class="he_glow he_glow--cyan" aria-hidden="true"></div>
+  <div class="he_glow he_glow--violet" aria-hidden="true"></div>
+
+  <div class="he_page">
+    <header class="he_header">
+      <a class="he_logo" href="index.html">
+        <span class="he_logo__mark">何</span>
+        <span class="he_logo__text">
+          <span class="he_logo__title">华住会</span>
+          <span class="he_logo__sub">DATABASE CONNECTION · MYSQL</span>
+        </span>
+      </a>
+
+      <div class="he_profile">
+        <span class="he_profile__item"><em>姓名</em>何昊岩</span>
+        <span class="he_profile__item"><em>学号</em>24001010510</span>
+        <span class="he_profile__item he_profile__item--tag"><em>项目类别</em>模仿</span>
+      </div>
+    </header>
+
+    <main class="he_main he_main--center">
+      <section class="he_db">
+        <div class="he_db__head">
+          <p class="he_hero__eyebrow">MYSQL · CONNECTION TEST</p>
+          <h1 class="he_db__title">数据库连接</h1>
+          <p class="he_db__desc">输入 MySQL 用户名与密码，验证能否成功连接数据库服务。</p>
+        </div>
+
+        <form id="he_dbForm" class="he_db__form" novalidate>
+          <label class="he_db__field">
+            <span class="he_db__label">用户名</span>
+            <input
+              id="he_username"
+              class="he_db__input"
+              type="text"
+              name="username"
+              value="root"
+              autocomplete="username"
+              placeholder="请输入 MySQL 用户名">
+          </label>
+
+          <label class="he_db__field">
+            <span class="he_db__label">密码</span>
+            <input
+              id="he_password"
+              class="he_db__input"
+              type="password"
+              name="password"
+              value="123456"
+              autocomplete="current-password"
+              placeholder="请输入 MySQL 密码">
+          </label>
+
+          <button id="he_submit" class="he_db__submit" type="submit">连接数据库</button>
+        </form>
+
+        <div id="he_status" class="he_db__status" role="status" aria-live="polite">
+          <span class="he_db__statusMark">·</span>
+          <span class="he_db__statusBody">
+            <span id="he_statusText" class="he_db__statusText">尚未连接，请输入账号密码后点击连接</span>
+            <span id="he_statusDetail" class="he_db__statusDetail"></span>
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="he_footer">
+      <span>何昊岩 · 24001010510</span>
+      <span>© 2026 华住会</span>
+    </footer>
+  </div>
+
+  <script src="js/he_starfield.js"></script>
+  <script src="js/he_database.js"></script>
+</body>
+</html>

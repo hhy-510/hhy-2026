@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图文列表 | 华住会</title>
+  <link rel="stylesheet" href="css/he_index.css">
+  <link rel="stylesheet" href="css/he_gallery.css">
+</head>
+<body>
+  <canvas id="he_starfield" class="he_starfield"></canvas>
+  <div class="he_glow he_glow--cyan" aria-hidden="true"></div>
+  <div class="he_glow he_glow--violet" aria-hidden="true"></div>
+
+  <div class="he_page">
+    <header class="he_header">
+      <a class="he_logo" href="index.html">
+        <span class="he_logo__mark">何</span>
+        <span class="he_logo__text">
+          <span class="he_logo__title">华住会</span>
+          <span class="he_logo__sub">GALLERY · MYSQL DATA</span>
+        </span>
+      </a>
+
+      <div class="he_profile">
+        <span class="he_profile__item"><em>姓名</em>何昊岩</span>
+        <span class="he_profile__item"><em>学号</em>24001010510</span>
+        <span class="he_profile__item he_profile__item--tag"><em>项目类别</em>模仿</span>
+      </div>
+    </header>
+
+    <main class="he_main">
+      <section class="he_hero he_hero--compact">
+        <p class="he_hero__eyebrow">GALLERY · DATA FROM MYSQL</p>
+        <h1 class="he_hero__title">图文<span>专栏</span></h1>
+        <p class="he_hero__desc">图文数据存储在 MySQL 的 he_gallery 表中，配图为本地生成的 SVG 插图，本页通过后端接口读取并展示。</p>
+      </section>
+
+      <section class="he_api">
+        <div class="he_api__row">
+          <span class="he_api__label">后端接口</span>
+          <a id="he_apiLink" class="he_api__link" href="/api/gallery" target="_blank" rel="noopener">GET /api/gallery</a>
+        </div>
+        <code class="he_api__code">{ "code": 0, "msg": "获取图文列表成功", "data": { "total": 8, "list": [...] } }</code>
+      </section>
+
+      <div class="he_gallery__bar">
+        <h2 class="he_gallery__title">图文列表</h2>
+        <span class="he_gallery__total">共 <strong id="he_total">0</strong> 条图文</span>
+      </div>
+
+      <p id="he_galleryStatus" class="he_gallery__status">正在加载图文数据…</p>
+      <div id="he_galleryList" class="he_galleryList"></div>
+    </main>
+
+    <footer class="he_footer">
+      <span>何昊岩 · 24001010510</span>
+      <span>© 2026 华住会</span>
+    </footer>
+  </div>
+
+  <script src="js/he_starfield.js"></script>
+  <script src="js/he_gallery.js"></script>
+</body>
+</html>

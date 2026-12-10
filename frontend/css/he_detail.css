@@ -1,0 +1,558 @@
+/*
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+*/
+:root {
+  --he_navy: #0b1d3a;
+  --he_bg: #f7f9fc;
+  --he_gold: #c9a35a;
+  --he_gold-deep: #a8823c;
+  --he_text: #16233b;
+  --he_muted: #7b869c;
+  --he_line: #e6ebf2;
+  --he_radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  background: #e9edf4;
+  color: var(--he_text);
+  line-height: 1.55;
+}
+
+button {
+  font-family: inherit;
+}
+
+.he_app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 92px;
+  background: var(--he_bg);
+  box-shadow: 0 0 40px rgba(11, 29, 58, 0.12);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 封面 ---------- */
+.he_cover {
+  position: relative;
+  height: 236px;
+  background: #dbe3ef;
+}
+
+.he_cover__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.he_cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 10, 24, 0.35) 0%, rgba(4, 10, 24, 0) 42%);
+  pointer-events: none;
+}
+
+.he_cover__back {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(11, 29, 58, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s;
+}
+
+.he_cover__back:active {
+  transform: scale(0.94);
+}
+
+.he_cover__back .he_icon {
+  font-size: 19px;
+  transform: rotate(180deg);
+}
+
+.he_cover__tier {
+  position: absolute;
+  right: 14px;
+  bottom: 30px;
+  z-index: 3;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  color: #241a06;
+  background: linear-gradient(135deg, #ecd7a7, var(--he_gold));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- 概要 ---------- */
+.he_detail {
+  position: relative;
+  margin-top: -22px;
+  border-radius: 20px 20px 0 0;
+  background: var(--he_bg);
+  animation: he_fadeIn 0.4s ease both;
+}
+
+.he_summary {
+  padding: 18px 16px 14px;
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+}
+
+.he_summary__name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.he_summary__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--he_muted);
+}
+
+.he_summary__score {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7a5a14;
+  background: rgba(201, 163, 90, 0.18);
+}
+
+.he_summary__star {
+  color: #b98a25;
+  font-weight: 600;
+}
+
+.he_summary__brand {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(11, 29, 58, 0.06);
+  color: #33415e;
+}
+
+.he_summary__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #55627a;
+}
+
+.he_summary__address .he_icon {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--he_gold-deep);
+}
+
+.he_summary__desc {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--he_muted);
+}
+
+.he_summary__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.he_summary__tags:empty {
+  margin-top: 0;
+}
+
+.he_tag {
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  color: #6f5a28;
+  background: rgba(201, 163, 90, 0.14);
+  border: 1px solid rgba(201, 163, 90, 0.24);
+}
+
+/* ---------- Tab ---------- */
+.he_panel {
+  margin-top: 10px;
+  background: #fff;
+}
+
+.he_tabs {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  padding: 0 8px;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--he_line);
+  backdrop-filter: blur(8px);
+}
+
+.he_tabs__item {
+  position: relative;
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--he_muted);
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.he_tabs__item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--he_gold);
+  transform: translateX(-50%);
+  transition: width 0.28s ease;
+}
+
+.he_tabs__item.he_is-active {
+  color: var(--he_navy);
+  font-weight: 600;
+}
+
+.he_tabs__item.he_is-active::after {
+  width: 34px;
+}
+
+.he_tabbox {
+  display: none;
+  padding: 14px 16px 18px;
+}
+
+.he_tabbox.he_is-active {
+  display: block;
+  animation: he_tabIn 0.3s ease both;
+}
+
+/* ---------- 房型 ---------- */
+.he_room {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 58px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #eef2f8;
+}
+
+.he_room:last-child {
+  border-bottom: 0;
+}
+
+.he_room__name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.he_room__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--he_muted);
+}
+
+.he_room__price {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: #b34a2f;
+}
+
+.he_room__price small {
+  font-size: 11px;
+  font-weight: 400;
+  color: #8d97a9;
+}
+
+/* ---------- 设施 ---------- */
+.he_facilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.he_facility {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f6f9fd;
+  font-size: 13px;
+  color: #3f4d68;
+}
+
+.he_facility .he_icon {
+  color: var(--he_gold-deep);
+  font-size: 16px;
+}
+
+/* ---------- 评价 ---------- */
+.he_review__score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f7f1e3, #fdfaf3);
+}
+
+.he_review__score strong {
+  font-size: 26px;
+  color: var(--he_gold-deep);
+}
+
+.he_review__score span {
+  font-size: 12px;
+  color: #8b7648;
+}
+
+.he_review__item {
+  padding: 12px 2px;
+  border-bottom: 1px solid #f1f4f9;
+}
+
+.he_review__item:last-child {
+  border-bottom: 0;
+}
+
+.he_review__user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.he_review__user span {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--he_muted);
+}
+
+.he_review__text {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #5c6880;
+}
+
+.he_tip {
+  padding: 18px 0;
+  font-size: 13px;
+  color: var(--he_muted);
+  text-align: center;
+}
+
+/* ---------- 须知 ---------- */
+.he_notice {
+  margin: 10px 16px 16px;
+  padding: 14px;
+  border-radius: var(--he_radius);
+  background: #fff;
+  font-size: 12.5px;
+  color: var(--he_muted);
+}
+
+.he_notice__title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--he_text);
+}
+
+/* ---------- 底部预订栏 ---------- */
+.he_booking {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid var(--he_line);
+  box-shadow: 0 -8px 20px rgba(11, 29, 58, 0.06);
+}
+
+.he_booking__price {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.he_booking__price strong {
+  font-size: 19px;
+  color: #b34a2f;
+}
+
+.he_booking__price small {
+  font-size: 10.5px;
+  color: #8d97a9;
+}
+
+.he_booking__fav {
+  display: flex;
+  flex: 0 0 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 10.5px;
+  color: var(--he_muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.he_booking__fav .he_icon {
+  font-size: 21px;
+}
+
+.he_booking__fav.he_is-active {
+  color: var(--he_gold-deep);
+  font-weight: 600;
+}
+
+.he_booking__fav.he_is-active .he_icon {
+  fill: var(--he_gold);
+  stroke: var(--he_gold);
+}
+
+.he_booking__book {
+  flex: 0 0 132px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #241a06;
+  background: linear-gradient(135deg, #ecd7a7, var(--he_gold));
+  box-shadow: 0 8px 18px rgba(201, 163, 90, 0.32);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.he_booking__book:active {
+  transform: scale(0.97);
+}
+
+/* ---------- 错误态 ---------- */
+.he_error {
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.he_error__title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.he_error__msg {
+  margin: 10px 0 22px;
+  font-size: 13px;
+  color: var(--he_muted);
+}
+
+.he_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #241a06;
+  background: linear-gradient(135deg, #ecd7a7, var(--he_gold));
+  text-decoration: none;
+}
+
+/* ---------- 提示条 ---------- */
+.he_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 60;
+  max-width: 320px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #fff;
+  text-align: center;
+  background: rgba(11, 29, 58, 0.92);
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.he_toast.he_is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes he_tabIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes he_fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

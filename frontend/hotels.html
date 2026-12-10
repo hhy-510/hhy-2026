@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>酒店列表 | 华住会</title>
+  <link rel="stylesheet" href="css/he_index.css">
+  <link rel="stylesheet" href="css/he_hotels.css">
+</head>
+<body>
+  <canvas id="he_starfield" class="he_starfield"></canvas>
+  <div class="he_glow he_glow--cyan" aria-hidden="true"></div>
+  <div class="he_glow he_glow--violet" aria-hidden="true"></div>
+
+  <div class="he_page">
+    <header class="he_header">
+      <a class="he_logo" href="index.html">
+        <span class="he_logo__mark">何</span>
+        <span class="he_logo__text">
+          <span class="he_logo__title">华住会</span>
+          <span class="he_logo__sub">HOTELS · MEMBER PRICE</span>
+        </span>
+      </a>
+
+      <div class="he_profile">
+        <span class="he_profile__item"><em>姓名</em>何昊岩</span>
+        <span class="he_profile__item"><em>学号</em>24001010510</span>
+        <span class="he_profile__item he_profile__item--tag"><em>项目类别</em>模仿</span>
+      </div>
+    </header>
+
+    <main class="he_main">
+      <section class="he_hero he_hero--compact">
+        <p class="he_hero__eyebrow">HOTEL COLLECTION · 华住会</p>
+        <h1 class="he_hero__title">找到<span>今晚</span>的住处</h1>
+        <p class="he_hero__desc">按城市与品牌关键词搜索华住会旗下酒店，会员价与积分权益同步展示。</p>
+      </section>
+
+      <form id="he_searchForm" class="he_search" novalidate>
+        <label class="he_search__field">
+          <span class="he_search__label">目的地</span>
+          <input id="he_cityInput" class="he_search__input" type="text" placeholder="城市，如：上海" autocomplete="off">
+        </label>
+        <label class="he_search__field">
+          <span class="he_search__label">关键词</span>
+          <input id="he_keywordInput" class="he_search__input" type="text" placeholder="酒店名 / 品牌 / 商圈" autocomplete="off">
+        </label>
+        <button id="he_searchBtn" class="he_search__btn" type="submit">搜索酒店</button>
+      </form>
+
+      <div class="he_list__bar">
+        <h2 class="he_list__title">酒店列表</h2>
+        <span class="he_list__total">共 <strong id="he_total">0</strong> 家酒店</span>
+      </div>
+
+      <p id="he_listStatus" class="he_list__status">正在加载酒店数据…</p>
+      <div id="he_hotelGrid" class="he_hotelGrid"></div>
+    </main>
+
+    <footer class="he_footer">
+      <span>何昊岩 · 24001010510</span>
+      <span>© 2026 华住会</span>
+    </footer>
+  </div>
+
+  <script src="js/he_starfield.js"></script>
+  <script src="js/he_hotels.js"></script>
+</body>
+</html>

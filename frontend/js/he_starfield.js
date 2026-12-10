@@ -160,7 +160,12 @@
 
   // 统计并输出已完成页面导航
   function heInitNavCount() {
-    var heLinks = document.querySelectorAll('.he_nav__link:not(.he_nav__link--disabled)');
+    var heNav = document.querySelector('.he_nav');
+    if (!heNav) {
+      return;
+    }
+
+    var heLinks = heNav.querySelectorAll('.he_nav__link:not(.he_nav__link--disabled)');
     var heCountEl = document.getElementById('he_pageCount');
 
     if (heCountEl) {

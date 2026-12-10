@@ -1,0 +1,261 @@
+/*
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+*/
+.he_hero--compact {
+  max-width: 760px;
+}
+
+.he_hero--compact .he_hero__title {
+  font-size: clamp(34px, 5.5vw, 58px);
+}
+
+/* ---------- 搜索区 ---------- */
+.he_search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  margin-top: 40px;
+  padding: 18px;
+  border: 1px solid var(--he_line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+}
+
+.he_search__field {
+  flex: 1 1 220px;
+  display: grid;
+  gap: 8px;
+}
+
+.he_search__label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--he_text-dim);
+}
+
+.he_search__input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--he_line);
+  border-radius: 12px;
+  background: rgba(8, 13, 27, 0.65);
+  color: var(--he_text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.he_search__input::placeholder {
+  color: rgba(147, 160, 189, 0.55);
+}
+
+.he_search__input:focus {
+  border-color: rgba(79, 216, 232, 0.6);
+  box-shadow: 0 0 0 3px rgba(79, 216, 232, 0.12);
+}
+
+.he_search__btn {
+  flex: 0 0 auto;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #041018;
+  background: linear-gradient(120deg, var(--he_cyan), var(--he_violet));
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.he_search__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(79, 216, 232, 0.22);
+}
+
+/* ---------- 列表 ---------- */
+.he_list__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 40px 0 16px;
+}
+
+.he_list__title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.he_list__total {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--he_text-dim);
+}
+
+.he_list__total strong {
+  font-size: 15px;
+  color: var(--he_cyan);
+}
+
+.he_list__status {
+  padding: 26px 0;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--he_text-dim);
+}
+
+.he_list__status--hidden {
+  display: none;
+}
+
+.he_list__status--error {
+  color: #ff6b81;
+}
+
+/* ---------- 酒店卡片 ---------- */
+.he_hotelGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.he_hotel {
+  overflow: hidden;
+  border: 1px solid var(--he_line);
+  border-radius: 18px;
+  background: var(--he_card);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.he_hotel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(79, 216, 232, 0.5);
+}
+
+.he_hotel__cover {
+  position: relative;
+  height: 132px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1d3f52, #123049);
+}
+
+.he_hotel__cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(220px 120px at 85% 10%, rgba(255, 255, 255, 0.22), transparent 70%),
+    radial-gradient(160px 90px at 10% 90%, rgba(255, 255, 255, 0.12), transparent 70%);
+}
+
+.he_hotel__cover--1 { background: linear-gradient(135deg, #2a2350, #191a3a); }
+.he_hotel__cover--2 { background: linear-gradient(135deg, #23504a, #12322f); }
+.he_hotel__cover--3 { background: linear-gradient(135deg, #4b2f3d, #2a1b25); }
+.he_hotel__cover--4 { background: linear-gradient(135deg, #3b3f22, #23260f); }
+
+.he_hotel__brand,
+.he_hotel__score {
+  position: relative;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  background: rgba(6, 9, 19, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.he_hotel__score {
+  color: var(--he_cyan);
+  border: 1px solid rgba(79, 216, 232, 0.35);
+}
+
+.he_hotel__body {
+  padding: 18px 18px 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.he_hotel__name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.he_hotel__loc {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--he_text-dim);
+}
+
+.he_hotel__desc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--he_text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.he_hotel__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.he_hotel__tags span {
+  padding: 3px 9px;
+  border: 1px solid var(--he_line);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--he_text-dim);
+}
+
+.he_hotel__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--he_line);
+}
+
+.he_hotel__price {
+  font-size: 12px;
+  color: var(--he_text-dim);
+}
+
+.he_hotel__price strong {
+  margin-right: 4px;
+  font-size: 20px;
+  color: var(--he_cyan);
+}
+
+.he_hotel__star {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--he_text-dim);
+}
+
+@media (max-width: 640px) {
+  .he_search {
+    padding: 14px;
+  }
+
+  .he_search__btn {
+    width: 100%;
+  }
+
+  .he_hotelGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,338 @@
+/*
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+*/
+:root {
+  --he_navy: #0b1d3a;
+  --he_bg: #f7f9fc;
+  --he_gold: #c9a35a;
+  --he_gold-deep: #a8823c;
+  --he_text: #16233b;
+  --he_muted: #7b869c;
+  --he_line: #e6ebf2;
+  --he_radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  background: #e9edf4;
+  color: var(--he_text);
+  line-height: 1.5;
+}
+
+.he_app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 84px;
+  background: var(--he_bg);
+  box-shadow: 0 0 40px rgba(11, 29, 58, 0.12);
+}
+
+/* ---------- 顶栏 ---------- */
+.he_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 10px;
+  color: #fff;
+  background: linear-gradient(120deg, #122a52, var(--he_navy));
+  box-shadow: 0 4px 14px rgba(11, 29, 58, 0.18);
+}
+
+.he_topbar__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 40px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.he_topbar__back .he_icon {
+  font-size: 20px;
+  transform: rotate(180deg);
+}
+
+.he_topbar__title {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.he_topbar__blank {
+  display: inline-block;
+  width: 44px;
+  height: 1px;
+}
+
+/* ---------- 品牌介绍 ---------- */
+.he_brandHero {
+  padding: 18px 16px 16px;
+  color: #fff;
+  background:
+    radial-gradient(240px 140px at 90% 0%, rgba(201, 163, 90, 0.3), transparent 70%),
+    linear-gradient(150deg, #1a3767, var(--he_navy));
+  border-radius: 0 0 18px 18px;
+  animation: he_fadeIn 0.4s ease both;
+}
+
+.he_brandHero__kicker {
+  font-size: 10.5px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.he_brandHero__title {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.he_brandHero__desc {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* ---------- 分组 ---------- */
+.he_main {
+  padding: 14px;
+}
+
+.he_group {
+  margin-bottom: 16px;
+  animation: he_fadeUp 0.45s ease both;
+}
+
+.he_group__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.he_group__title {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.he_group__title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--he_gold);
+  vertical-align: -2px;
+}
+
+.he_group__count {
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  color: var(--he_gold-deep);
+  background: rgba(201, 163, 90, 0.14);
+}
+
+.he_group__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ---------- 品牌卡片 ---------- */
+.he_brandcard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 12px;
+  border-radius: var(--he_radius);
+  border: 1px solid #eef2f8;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(11, 29, 58, 0.04);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.he_brandcard:active {
+  transform: translateY(-2px);
+  border-color: rgba(201, 163, 90, 0.5);
+  box-shadow: 0 10px 24px rgba(11, 29, 58, 0.1);
+}
+
+.he_brandcard__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 20px;
+  color: var(--he_navy);
+  background: linear-gradient(150deg, #f4f7fc, #e4ecf8);
+  border: 1px solid var(--he_line);
+  transition: background 0.25s;
+}
+
+.he_brandcard:active .he_brandcard__icon {
+  background: #e2ebf8;
+}
+
+.he_brandcard__name {
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.he_brandcard__tier {
+  align-self: flex-start;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  color: #7a5a14;
+  background: rgba(201, 163, 90, 0.16);
+}
+
+.he_brandcard__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--he_muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.he_brandcard__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--he_gold-deep);
+}
+
+.he_brandcard__more .he_icon {
+  font-size: 12px;
+}
+
+.he_tip {
+  padding: 30px 8px;
+  font-size: 13px;
+  color: var(--he_muted);
+  text-align: center;
+}
+
+.he_tip.he_is-error {
+  color: #b34a2f;
+}
+
+.he_footer {
+  margin: 18px 16px 4px;
+  font-size: 11px;
+  color: #a3adbf;
+  text-align: center;
+}
+
+/* ---------- 底部导航 ---------- */
+.he_bottomnav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  height: 60px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid var(--he_line);
+  backdrop-filter: blur(10px);
+}
+
+.he_bottomnav__item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  font-size: 11px;
+  color: #8b95a8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.he_bottomnav__item .he_icon {
+  font-size: 20px;
+}
+
+.he_bottomnav__item.he_is-active {
+  color: var(--he_navy);
+  font-weight: 600;
+}
+
+.he_bottomnav__item.he_is-active .he_icon {
+  color: var(--he_gold);
+}
+
+/* ---------- 提示条 ---------- */
+.he_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  z-index: 60;
+  max-width: 320px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #fff;
+  text-align: center;
+  background: rgba(11, 29, 58, 0.92);
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.he_toast.he_is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes he_fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes he_fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

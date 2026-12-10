@@ -1,0 +1,16 @@
+<!-- 姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="西湖晨雾">
+  <defs>
+    <linearGradient id="he_g2_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243a3a"/>
+      <stop offset="1" stop-color="#4b7466"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#he_g2_sky)"/>
+  <circle cx="180" cy="140" r="52" fill="#f4e6c8" opacity="0.85"/>
+  <path d="M0 360 Q160 250 320 340 T800 320 V500 H0 Z" fill="#1b2f2c" opacity="0.9"/>
+  <path d="M0 400 Q200 310 420 390 T800 380 V500 H0 Z" fill="#132422" opacity="0.95"/>
+  <path d="M0 445 Q260 400 520 435 T800 430 V500 H0 Z" fill="#0c1a18"/>
+  <rect x="360" y="300" width="6" height="90" fill="#0a1412"/>
+  <path d="M300 300 H430 L400 270 H330 Z" fill="#0f1e1b"/>
+</svg>

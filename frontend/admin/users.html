@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 | 华住会后台管理</title>
+  <link rel="stylesheet" href="css/he_admin.css">
+</head>
+<body class="he_admin">
+  <div class="he_layout">
+    <aside class="he_sidebar">
+      <a class="he_sidebar__brand" href="index.html">
+        <span class="he_sidebar__mark">华</span>
+        <span class="he_sidebar__brandText">
+          <strong>华住会</strong>
+          <em>ADMIN CONSOLE</em>
+        </span>
+      </a>
+
+      <nav class="he_nav">
+        <a class="he_nav__link" href="index.html" data-he-page="dashboard"><span class="he_nav__icon">▤</span><span class="he_nav__text">仪表盘</span></a>
+        <a class="he_nav__link" href="hotels.html" data-he-page="hotels"><span class="he_nav__icon">▦</span><span class="he_nav__text">酒店管理</span></a>
+        <a class="he_nav__link" href="brands.html" data-he-page="brands"><span class="he_nav__icon">◈</span><span class="he_nav__text">品牌管理</span></a>
+        <a class="he_nav__link" href="users.html" data-he-page="users"><span class="he_nav__icon">◉</span><span class="he_nav__text">用户管理</span></a>
+      </nav>
+
+      <div class="he_sidebar__foot">
+        <p>何昊岩 · 24001010510</p>
+        <p>高级网页设计 · 课程项目</p>
+      </div>
+    </aside>
+
+    <div class="he_main">
+      <header class="he_topbar">
+        <div>
+          <h1 class="he_topbar__title">用户管理</h1>
+          <p class="he_topbar__sub">华住会 · 后台管理</p>
+        </div>
+        <div class="he_topbar__actions">
+          <span class="he_topbar__user" id="he_adminUser">管理员</span>
+          <a class="he_btn he_btn--ghost he_btn--sm" href="../index.html">返回前台</a>
+          <button class="he_btn he_btn--ghost he_btn--sm" type="button" id="he_logoutBtn">退出登录</button>
+        </div>
+      </header>
+
+      <main class="he_content">
+        <div class="he_toolbar">
+          <div class="he_toolbar__left">
+            <input class="he_input he_search" id="he_keyword" type="search" placeholder="搜索昵称 / 手机号">
+          </div>
+        </div>
+
+        <div class="he_table-wrap">
+          <table class="he_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>昵称</th>
+                <th>手机号</th>
+                <th>会员等级</th>
+                <th>注册时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="he_userBody">
+              <tr><td colspan="6" class="he_empty">正在加载用户数据…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="he_pager" id="he_pager"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 编辑用户弹窗 -->
+  <div class="he_modal" id="he_userModal">
+    <div class="he_modal__dialog">
+      <div class="he_modal__head">
+        <h2 class="he_modal__title" id="he_modalTitle">编辑用户</h2>
+        <button class="he_modal__close" type="button" data-he-close>✕</button>
+      </div>
+      <form class="he_modal__body" id="he_userForm">
+        <div class="he_form">
+          <label class="he_field">
+            <span class="he_field__label">昵称 <em>*</em></span>
+            <input class="he_input" name="he_nickname" required maxlength="20" placeholder="请输入昵称">
+          </label>
+          <label class="he_field">
+            <span class="he_field__label">手机号 <em>*</em></span>
+            <input class="he_input" name="he_phone" required maxlength="11" pattern="1[3-9][0-9]{9}" placeholder="11 位手机号">
+          </label>
+          <label class="he_field">
+            <span class="he_field__label">会员等级</span>
+            <select class="he_select" name="he_member_level">
+              <option value="银卡">银卡</option>
+              <option value="金卡">金卡</option>
+              <option value="铂金">铂金</option>
+            </select>
+          </label>
+        </div>
+      </form>
+      <div class="he_modal__foot">
+        <button class="he_btn he_btn--ghost" type="button" data-he-close>取消</button>
+        <button class="he_btn he_btn--primary" type="button" id="he_saveBtn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/he_admin_common.js"></script>
+  <script src="js/he_admin_users.js"></script>
+</body>
+</html>

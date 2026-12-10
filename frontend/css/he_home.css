@@ -1,0 +1,754 @@
+/*
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+*/
+:root {
+  --he_navy: #0b1d3a;
+  --he_navy-soft: #17305a;
+  --he_bg: #f7f9fc;
+  --he_gold: #c9a35a;
+  --he_gold-deep: #a8823c;
+  --he_text: #16233b;
+  --he_muted: #7b869c;
+  --he_line: #e6ebf2;
+  --he_radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  background: #e9edf4;
+  color: var(--he_text);
+  line-height: 1.5;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 移动端容器 ---------- */
+.he_app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 78px;
+  background: var(--he_bg);
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(11, 29, 58, 0.12);
+}
+
+/* ---------- 顶部深蓝区（含 canvas 星空） ---------- */
+.he_hero {
+  position: relative;
+  padding: 14px 16px 20px;
+  color: #fff;
+  background:
+    radial-gradient(320px 180px at 85% -20%, rgba(201, 163, 90, 0.28), transparent 70%),
+    linear-gradient(165deg, #122a52 0%, var(--he_navy) 58%, #08152b 100%);
+  overflow: hidden;
+  border-radius: 0 0 22px 22px;
+}
+
+.he_starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.he_hero > *:not(.he_starfield) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 品牌栏 ---------- */
+.he_brandbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.he_brandbar__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.he_brandbar__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1c1405;
+  background: linear-gradient(135deg, #e6c989, var(--he_gold));
+  box-shadow: 0 6px 16px rgba(201, 163, 90, 0.35);
+}
+
+.he_brandbar__title {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.he_brandbar__sub {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.he_brandbar__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 19px;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.he_brandbar__btn:active {
+  transform: scale(0.94);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- 轮播 ---------- */
+.he_carousel {
+  position: relative;
+  margin-top: 14px;
+  border-radius: var(--he_radius);
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(3, 8, 20, 0.4);
+  animation: he_fadeUp 0.6s ease both;
+}
+
+.he_carousel__track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.he_carousel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 178px;
+  cursor: pointer;
+}
+
+.he_carousel__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.he_carousel__mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, rgba(4, 10, 24, 0) 35%, rgba(4, 10, 24, 0.82) 100%);
+}
+
+.he_carousel__kicker {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #e8cf9c;
+}
+
+.he_carousel__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.he_carousel__dots {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 2px;
+  z-index: 2;
+}
+
+.he_carousel__dot {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.he_carousel__dot::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.3s, background 0.3s;
+}
+
+.he_carousel__dot.he_is-active::after {
+  width: 16px;
+  background: var(--he_gold);
+}
+
+/* ---------- 自然语言搜索 ---------- */
+.he_ai {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 5px 5px 5px 12px;
+  border-radius: var(--he_radius);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  animation: he_fadeUp 0.6s 0.08s ease both;
+}
+
+.he_ai__input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 13.5px;
+}
+
+.he_ai__input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.he_ai__btn {
+  flex: 0 0 auto;
+  height: 40px;
+  min-width: 64px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #241a06;
+  background: linear-gradient(135deg, #e8cd93, var(--he_gold));
+  box-shadow: 0 6px 14px rgba(201, 163, 90, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.he_ai__btn:active {
+  transform: scale(0.96);
+}
+
+.he_ai__btn:disabled {
+  opacity: 0.65;
+}
+
+.he_aiTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  animation: he_fadeIn 0.3s ease both;
+}
+
+.he_aiTags:empty {
+  display: none;
+}
+
+.he_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 4px 3px 10px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.he_tag strong {
+  font-weight: 600;
+  color: #e8cf9c;
+}
+
+.he_tag__x {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.he_ai__tip {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #f0c9a0;
+  min-height: 16px;
+}
+
+.he_ai__tip.he_is-error {
+  color: #ffb9b1;
+}
+
+.he_aiActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ---------- 通用按钮 ---------- */
+.he_btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.he_btn:active {
+  transform: scale(0.97);
+}
+
+.he_btn--gold {
+  color: #241a06;
+  background: linear-gradient(135deg, #e8cd93, var(--he_gold));
+}
+
+.he_btn--ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- 内容区块 ---------- */
+.he_section {
+  margin: 16px 16px 0;
+  padding: 14px;
+  border-radius: var(--he_radius);
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(11, 29, 58, 0.05);
+  animation: he_fadeUp 0.5s ease both;
+}
+
+.he_section--flat {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.he_section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.he_section__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.he_section__title::before {
+  content: "";
+  width: 4px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--he_gold);
+}
+
+.he_section__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  font-size: 12.5px;
+  color: var(--he_muted);
+  text-decoration: none;
+}
+
+.he_section__more .he_icon {
+  font-size: 14px;
+}
+
+/* ---------- 品牌快捷入口 ---------- */
+.he_brands {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.he_brands::-webkit-scrollbar {
+  display: none;
+}
+
+.he_brand {
+  flex: 0 0 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.he_brand__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--he_radius);
+  border: 1px solid var(--he_line);
+  background: linear-gradient(160deg, #f4f7fc, #e6edf8);
+  color: var(--he_navy);
+  font-size: 22px;
+  transition: transform 0.25s, background 0.25s;
+}
+
+.he_brand:active .he_brand__icon {
+  transform: scale(0.93);
+  background: #dfe8f5;
+}
+
+.he_brand__name {
+  font-size: 12px;
+  color: #3a4761;
+  white-space: nowrap;
+}
+
+/* ---------- 酒店卡片 ---------- */
+.he_hotel {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--he_radius);
+  border: 1px solid #eef2f8;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.he_hotel + .he_hotel {
+  margin-top: 10px;
+}
+
+.he_hotel:active {
+  transform: scale(0.99);
+  box-shadow: 0 10px 24px rgba(11, 29, 58, 0.1);
+}
+
+.he_hotel__cover {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 96px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #e7edf6;
+}
+
+.he_hotel__body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.he_hotel__name {
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.he_hotel__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--he_muted);
+}
+
+.he_hotel__tier {
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  color: #33415e;
+  background: rgba(11, 29, 58, 0.06);
+}
+
+.he_hotel__score {
+  font-weight: 700;
+  color: var(--he_gold-deep);
+}
+
+.he_hotel__reason {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  color: #8a6a26;
+  background: rgba(201, 163, 90, 0.14);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.he_hotel__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.he_hotel__price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #b34a2f;
+}
+
+.he_hotel__price small {
+  font-size: 11px;
+  font-weight: 400;
+  color: #8d97a9;
+}
+
+.he_hotel__star {
+  font-size: 11px;
+  color: #8d97a9;
+}
+
+.he_listTip {
+  padding: 18px 8px;
+  font-size: 13px;
+  color: var(--he_muted);
+  text-align: center;
+}
+
+/* ---------- 更多页面 ---------- */
+.he_more__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 2px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid #f1f4f9;
+  transition: background 0.2s;
+}
+
+.he_more__item:last-child {
+  border-bottom: 0;
+}
+
+.he_more__item:active {
+  background: #f7f9fc;
+}
+
+.he_more__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f2f6fc;
+  color: var(--he_navy);
+  font-size: 18px;
+}
+
+.he_more__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.he_more__name {
+  display: block;
+  font-size: 14px;
+}
+
+.he_more__desc {
+  display: block;
+  font-size: 11.5px;
+  color: var(--he_muted);
+}
+
+.he_more__arrow {
+  color: #c3ccdb;
+  font-size: 16px;
+}
+
+/* ---------- 底部说明 ---------- */
+.he_footer {
+  margin: 18px 16px 4px;
+  font-size: 11px;
+  color: #a3adbf;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ---------- 底部导航 ---------- */
+.he_bottomnav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  height: 60px;
+  transform: translateX(-50%);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid #e6ebf2;
+  backdrop-filter: blur(10px);
+}
+
+.he_bottomnav__item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  font-size: 11px;
+  color: #8b95a8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.he_bottomnav__item .he_icon {
+  font-size: 20px;
+}
+
+.he_bottomnav__item.he_is-active {
+  color: var(--he_navy);
+  font-weight: 600;
+}
+
+.he_bottomnav__item.he_is-active .he_icon {
+  color: var(--he_gold);
+}
+
+/* ---------- 提示条 ---------- */
+.he_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  z-index: 60;
+  max-width: 320px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #fff;
+  text-align: center;
+  background: rgba(11, 29, 58, 0.92);
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.he_toast.he_is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 动画 ---------- */
+@keyframes he_fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes he_fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes he_pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 163, 90, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(201, 163, 90, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 163, 90, 0);
+  }
+}

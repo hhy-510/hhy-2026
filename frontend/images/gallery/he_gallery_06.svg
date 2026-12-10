@@ -1,0 +1,19 @@
+<!-- 姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="苏州园林">
+  <defs>
+    <linearGradient id="he_g6_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2b24"/>
+      <stop offset="1" stop-color="#425d47"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#he_g6_sky)"/>
+  <circle cx="640" cy="120" r="52" fill="#e8e2c0" opacity="0.5"/>
+  <rect x="0" y="380" width="800" height="120" fill="#111c17"/>
+  <path d="M240 380 V250 H520 V380 Z" fill="#1a2a22"/>
+  <path d="M210 250 H550 L520 200 H240 Z" fill="#0f1a15"/>
+  <path d="M170 380 V320 H260 V380" fill="#16241d"/>
+  <rect x="330" y="280" width="60" height="100" fill="#0b1410"/>
+  <rect x="180" y="330" width="40" height="50" fill="#0b1410"/>
+  <path d="M620 380 V300 H690 V380" fill="#16241d"/>
+  <path d="M600 300 H710 L690 270 H620 Z" fill="#0f1a15"/>
+</svg>
