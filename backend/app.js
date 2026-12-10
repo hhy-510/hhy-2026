@@ -7,6 +7,15 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const heApiRoutes = require('./routes/he_index');
+const heDatabaseRoutes = require('./routes/he_database');
+const heHotelRoutes = require('./routes/he_hotel');
+const heNewsRoutes = require('./routes/he_news');
+const heGalleryRoutes = require('./routes/he_gallery');
+const heBrandRoutes = require('./routes/he_brand');
+const heUserRoutes = require('./routes/he_user');
+const heAiRoutes = require('./routes/he_ai');
+const heFavoriteRoutes = require('./routes/he_favorite');
+const heAdminRoutes = require('./routes/he_admin');
 
 const heApp = express();
 const hePort = Number(process.env.PORT) || 510;
@@ -21,6 +30,15 @@ heApp.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // 所有接口统一以 /api 为前缀
 heApp.use('/api', heApiRoutes);
+heApp.use('/api/database', heDatabaseRoutes);
+heApp.use('/api/hotels', heHotelRoutes);
+heApp.use('/api/news', heNewsRoutes);
+heApp.use('/api/gallery', heGalleryRoutes);
+heApp.use('/api/brands', heBrandRoutes);
+heApp.use('/api/user', heUserRoutes);
+heApp.use('/api/ai', heAiRoutes);
+heApp.use('/api/favorite', heFavoriteRoutes);
+heApp.use('/api/admin', heAdminRoutes);
 
 // 未匹配接口统一返回 404
 heApp.use((req, res) => {

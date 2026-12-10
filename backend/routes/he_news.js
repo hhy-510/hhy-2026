@@ -1,0 +1,12 @@
+/*
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+*/
+const express = require('express');
+const heNewsController = require('../controllers/he_newsController');
+
+const heNewsRouter = express.Router();
+
+// 科技新闻列表
+heNewsRouter.get('/', heNewsController.heGetNews);
+
+module.exports = heNewsRouter;

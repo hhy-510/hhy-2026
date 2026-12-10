@@ -9,7 +9,7 @@ const heGetHealth = (req, res) => {
     code: 0,
     msg: '服务运行正常',
     data: {
-      service: 'he-photography-api',
+      service: 'he-huazhu-api',
       time: new Date().toISOString()
     }
   });
