@@ -1,20 +1,58 @@
 /*
 姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
 */
-// 首页：轮播、自然语言解析、品牌入口、个性化推荐
+// 首页：山景头图、预订卡（tab/城市/chips/日期）、AI 解析、新客券、玩法卡、品牌横滑、吸顶栏
 (function () {
   'use strict';
 
   var heToastEl = document.getElementById('he_toast');
   var heToastTimer = null;
 
-  var heAiState = {
-    heCity: '',
-    heTier: '',
-    heKeywords: [],
-    heDate: ''
+  // 品牌数据与档次映射
+  var HE_TIER_MAP = {
+    '奢华': ['奢华'],
+    '高档': ['高档'],
+    '精选': ['中高档'],
+    '中档': ['中档'],
+    '国民': ['经济型'],
+    '旅居': ['旅居']
   };
 
+  var HE_BRAND_IMGS = [
+    'images/he_img_hotel_lobby.jpg',
+    'images/he_img_hotel_room.jpg',
+    'images/he_img_shanghai_bund.jpg',
+    'images/he_img_guangzhou_night.jpg',
+    'images/gallery/he_gallery_05.svg',
+    'images/gallery/he_gallery_02.svg'
+  ];
+
+  var HE_BRAND_SLOGANS = {
+    '汉庭': '干净舒适，国民之选',
+    '宜必思': '国际标准，轻松出行',
+    '星程': '中档商务，效率优先',
+    '全季': '感受东方的自然得体',
+    '桔子': '色彩明快，智能社交',
+    '桔子水晶': '设计感与智能客房',
+    '漫心': '城市漫游的艺术栖所',
+    '美居': '核心商圈的商务之选',
+    '花间堂': '古建庭院，在地文化',
+    '施柏阁': '城市地标，奢华之享'
+  };
+
+  var heState = {
+    heCity: '上海',
+    heBaseCity: '上海',
+    heKeyword: '',
+    heAiCity: '',
+    heAiTier: '',
+    heAiKeywords: [],
+    heAiDate: ''
+  };
+
+  var heBrandData = [];
+
+  /* ---------------- 工具函数 ---------------- */
   function heEscape(heText) {
     var heMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     return String(heText == null ? '' : heText).replace(/[&<>"']/g, function (heChar) {
@@ -31,90 +69,288 @@
     clearTimeout(heToastTimer);
     heToastTimer = setTimeout(function () {
       heToastEl.classList.remove('he_is-show');
-    }, 2200);
+    }, 2000);
   }
 
-  async function heRequest(heUrl, heOptions) {
-    var heResponse = await fetch(heUrl, heOptions || {});
-    return heResponse.json();
+  function hePad(heNum) {
+    return (heNum < 10 ? '0' : '') + heNum;
   }
 
-  // 最近浏览记录（最近的在末尾，最多 5 个）
-  function heReadRecent() {
-    try {
-      var heRaw = JSON.parse(localStorage.getItem('he_recent') || '[]');
-      if (!Array.isArray(heRaw)) {
-        return [];
-      }
-      return heRaw.map(Number).filter(function (heId) {
-        return Number.isInteger(heId) && heId > 0;
-      }).slice(-5);
-    } catch (heError) {
-      console.error('[he-home] 读取浏览记录失败：', heError);
-      return [];
+  function heGetDate(heOffset) {
+    var heDate = new Date();
+    heDate.setDate(heDate.getDate() + heOffset);
+    return {
+      heMonth: heDate.getMonth() + 1,
+      heDay: heDate.getDate(),
+      heShort: hePad(heDate.getMonth() + 1) + '-' + hePad(heDate.getDate())
+    };
+  }
+
+  function heSyncCity(heCity, heIsBase) {
+    heState.heCity = heCity;
+    if (heIsBase !== false) {
+      heState.heBaseCity = heCity;
+    }
+    var heCityText = document.getElementById('he_cityText');
+    var heMiniCity = document.getElementById('he_miniCity');
+    if (heCityText) {
+      heCityText.textContent = heCity;
+    }
+    if (heMiniCity) {
+      heMiniCity.textContent = heCity;
+    }
+    console.log('[he-home] 当前城市：' + heCity);
+  }
+
+  function heSyncKeyword(heKeyword) {
+    heState.heKeyword = heKeyword;
+    var heMiniKw = document.getElementById('he_miniKw');
+    if (heMiniKw) {
+      heMiniKw.textContent = heKeyword || '外滩';
     }
   }
 
-  /* ---------------- 轮播 ---------------- */
-  function heInitCarousel() {
-    var heTrack = document.getElementById('he_carouselTrack');
-    var heDots = document.getElementById('he_carouselDots');
-    var heRoot = document.getElementById('he_carousel');
-    if (!heTrack || !heDots || !heRoot) {
+  /* ---------------- 1. 登录态 / 头图 ---------------- */
+  function heReadUser() {
+    try {
+      var heRaw = localStorage.getItem('he_user');
+      return heRaw ? JSON.parse(heRaw) : null;
+    } catch (heError) {
+      console.error('[he-home] 读取登录态失败：', heError);
+      return null;
+    }
+  }
+
+  function heInitHeader() {
+    var heUser = heReadUser();
+    if (!heUser) {
+      console.log('[he-home] 当前未登录，展示登录/注册入口');
       return;
     }
 
-    var heSlides = heTrack.children;
-    var heCount = heSlides.length;
-    var heCurrent = 0;
-    var heTimer = null;
+    var heNickname = heUser.he_nickname || '华住会员';
+    var heLevel = heUser.he_member_level || '银卡';
+    var heHello = document.getElementById('he_hello');
+    var heLoginBtn = document.getElementById('he_loginBtn');
+    var hePlayLogin = document.getElementById('he_playLogin');
 
-    for (var heIndex = 0; heIndex < heCount; heIndex++) {
-      var heDot = document.createElement('button');
-      heDot.type = 'button';
-      heDot.className = 'he_carousel__dot' + (heIndex === 0 ? ' he_is-active' : '');
-      heDot.setAttribute('aria-label', '第 ' + (heIndex + 1) + ' 张');
-      heDot.setAttribute('data-he-index', String(heIndex));
-      heDots.appendChild(heDot);
+    if (heHello) {
+      heHello.textContent = '晚上好，' + heNickname;
+    }
+    if (heLoginBtn) {
+      heLoginBtn.textContent = heNickname + ' · ' + heLevel;
+      heLoginBtn.href = 'profile.html';
+      heLoginBtn.setAttribute('aria-label', '进入我的会员中心');
+    }
+    if (hePlayLogin) {
+      hePlayLogin.textContent = '我的会员';
+      hePlayLogin.href = 'profile.html';
+    }
+    console.log('[he-home] 已登录：', heNickname, heLevel);
+  }
+
+  /* ---------------- 2. 日期与迷你栏 ---------------- */
+  function heInitDates() {
+    var heToday = heGetDate(0);
+    var heTomorrow = heGetDate(1);
+    var heInDate = document.getElementById('he_inDate');
+    var heOutDate = document.getElementById('he_outDate');
+    var heMiniIn = document.getElementById('he_miniIn');
+    var heMiniOut = document.getElementById('he_miniOut');
+
+    if (heInDate) {
+      heInDate.textContent = heToday.heMonth + '月' + heToday.heDay + '日';
+    }
+    if (heOutDate) {
+      heOutDate.textContent = heTomorrow.heMonth + '月' + heTomorrow.heDay + '日';
+    }
+    if (heMiniIn) {
+      heMiniIn.textContent = heToday.heShort;
+    }
+    if (heMiniOut) {
+      heMiniOut.textContent = heTomorrow.heShort;
+    }
+  }
+
+  /* ---------------- 3. 预订类型 tab ---------------- */
+  function heInitTabs() {
+    var heTabs = document.getElementById('he_bookTabs');
+    var heInput = document.getElementById('he_keyword');
+    if (!heTabs) {
+      return;
     }
 
-    function heGoTo(heTarget) {
-      heCurrent = (heTarget + heCount) % heCount;
-      heTrack.style.transform = 'translateX(-' + heCurrent * 100 + '%)';
-      var heDotList = heDots.children;
-      for (var heI = 0; heI < heDotList.length; heI++) {
-        heDotList[heI].classList.toggle('he_is-active', heI === heCurrent);
-      }
-    }
+    var hePlaceholder = {
+      '国内/国际': '上海新国际博览中心',
+      '时租房': '按小时入住，搜索商圈或酒店',
+      '旅居': '长住度假，搜索目的地'
+    };
 
-    function heStart() {
-      clearInterval(heTimer);
-      heTimer = setInterval(function () {
-        heGoTo(heCurrent + 1);
-      }, 4000);
-    }
-
-    heDots.addEventListener('click', function (heEvent) {
-      var heBtn = heEvent.target.closest('.he_carousel__dot');
+    heTabs.addEventListener('click', function (heEvent) {
+      var heBtn = heEvent.target.closest('.he_book__tab');
       if (!heBtn) {
         return;
       }
-      heGoTo(Number(heBtn.getAttribute('data-he-index')));
-      heStart();
+      var heTabList = heTabs.querySelectorAll('.he_book__tab');
+      for (var heI = 0; heI < heTabList.length; heI++) {
+        var heActive = heTabList[heI] === heBtn;
+        heTabList[heI].classList.toggle('he_is-active', heActive);
+        heTabList[heI].setAttribute('aria-selected', heActive ? 'true' : 'false');
+      }
+      var heName = heBtn.getAttribute('data-he-tab');
+      if (heInput && hePlaceholder[heName]) {
+        heInput.placeholder = hePlaceholder[heName];
+      }
+      console.log('[he-home] 切换预订类型：' + heName);
     });
-
-    heRoot.addEventListener('touchstart', function () {
-      clearInterval(heTimer);
-    }, { passive: true });
-
-    heRoot.addEventListener('touchend', heStart, { passive: true });
-
-    heGoTo(0);
-    heStart();
-    console.log('[he-home] 轮播初始化完成，共 ' + heCount + ' 张');
   }
 
-  /* ---------------- AI 解析标签 ---------------- */
+  /* ---------------- 4. 城市选择 ---------------- */
+  function heInitCity() {
+    var heCityBtn = document.getElementById('he_cityBtn');
+    var heCityPanel = document.getElementById('he_cityPanel');
+    if (!heCityBtn || !heCityPanel) {
+      return;
+    }
+
+    function heClosePanel() {
+      heCityPanel.hidden = true;
+      heCityBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    heCityBtn.addEventListener('click', function (heEvent) {
+      heEvent.stopPropagation();
+      var heOpen = heCityPanel.hidden;
+      heCityPanel.hidden = !heOpen;
+      heCityBtn.setAttribute('aria-expanded', heOpen ? 'true' : 'false');
+    });
+
+    heCityPanel.addEventListener('click', function (heEvent) {
+      var heTarget = heEvent.target.closest('button[data-he-city]');
+      if (!heTarget) {
+        return;
+      }
+      heSyncCity(heTarget.getAttribute('data-he-city'));
+      heClosePanel();
+    });
+
+    document.addEventListener('click', function (heEvent) {
+      if (!heCityPanel.hidden && !heEvent.target.closest('.he_city')) {
+        heClosePanel();
+      }
+    });
+
+    document.addEventListener('keydown', function (heEvent) {
+      if (heEvent.key === 'Escape') {
+        heClosePanel();
+      }
+    });
+  }
+
+  /* ---------------- 5. 热门 chips ---------------- */
+  function heInitChips() {
+    var heBox = document.getElementById('he_chips');
+    var heInput = document.getElementById('he_keyword');
+    if (!heBox) {
+      return;
+    }
+
+    heBox.addEventListener('click', function (heEvent) {
+      var heChip = heEvent.target.closest('.he_chip');
+      if (!heChip) {
+        return;
+      }
+      var heCity = heChip.getAttribute('data-he-city') || heState.heCity;
+      var heKeyword = heChip.getAttribute('data-he-kw') || '';
+      heSyncCity(heCity);
+      if (heInput) {
+        heInput.value = heKeyword;
+      }
+      heSyncKeyword(heKeyword);
+      heToast('已填入 ' + heCity + ' · ' + heKeyword);
+      console.log('[he-home] 点击热门地：', heCity, heKeyword);
+    });
+  }
+
+  /* ---------------- 6. 查询跳转 ---------------- */
+  function heBuildUrl() {
+    var heParams = new URLSearchParams();
+    var heCity = heState.heAiCity || heState.heCity;
+    if (heCity) {
+      heParams.set('city', heCity);
+    }
+    var heWords = [];
+    if (heState.heKeyword) {
+      heWords.push(heState.heKeyword);
+    }
+    heState.heAiKeywords.forEach(function (heWord) {
+      if (heWords.indexOf(heWord) === -1) {
+        heWords.push(heWord);
+      }
+    });
+    if (heWords.length) {
+      heParams.set('keyword', heWords.join(','));
+    }
+    if (heState.heAiTier) {
+      heParams.set('brand_tier', heState.heAiTier);
+    }
+    return 'list.html?' + heParams.toString();
+  }
+
+  function heGoList() {
+    var heUrl = heBuildUrl();
+    console.log('[he-home] 查询跳转：', heUrl);
+    window.location.href = heUrl;
+  }
+
+  function heInitQuery() {
+    var heQueryBtn = document.getElementById('he_queryBtn');
+    var heMiniQuery = document.getElementById('he_miniQuery');
+    var heInput = document.getElementById('he_keyword');
+    var heEyeBtn = document.getElementById('he_eyeBtn');
+    var hePriceBtn = document.getElementById('he_priceBtn');
+    var heScanBtn = document.getElementById('he_scanBtn');
+
+    if (heInput) {
+      heInput.addEventListener('input', function () {
+        heSyncKeyword(heInput.value.trim());
+      });
+      heInput.addEventListener('keydown', function (heEvent) {
+        if (heEvent.key === 'Enter') {
+          heEvent.preventDefault();
+          heSyncKeyword(heInput.value.trim());
+          heGoList();
+        }
+      });
+    }
+
+    if (heQueryBtn) {
+      heQueryBtn.addEventListener('click', heGoList);
+    }
+    if (heMiniQuery) {
+      heMiniQuery.addEventListener('click', heGoList);
+    }
+    if (heEyeBtn) {
+      heEyeBtn.addEventListener('click', function () {
+        if (heInput) {
+          heInput.focus();
+        }
+        heToast('试试输入酒店名、商圈或地标，如「外滩」');
+      });
+    }
+    if (hePriceBtn) {
+      hePriceBtn.addEventListener('click', function () {
+        heToast('品牌/价格筛选将在酒店列表页生效');
+      });
+    }
+    if (heScanBtn) {
+      heScanBtn.addEventListener('click', function () {
+        heToast('扫一扫（演示）');
+      });
+    }
+  }
+
+  /* ---------------- 7. AI 自然语言解析 ---------------- */
   function heRenderTags() {
     var heBox = document.getElementById('he_aiTags');
     if (!heBox) {
@@ -122,23 +358,22 @@
     }
 
     var heHtml = '';
-    if (heAiState.heCity) {
-      heHtml += '<span class="he_tag"><strong>城市</strong>' + heEscape(heAiState.heCity) +
-        '<button class="he_tag__x" type="button" data-he-key="city" aria-label="删除城市">×</button></span>';
+    if (heState.heAiCity) {
+      heHtml += '<span class="he_ai__tag"><strong>城市</strong>' + heEscape(heState.heAiCity) +
+        '<button type="button" data-he-key="city" aria-label="删除城市条件">×</button></span>';
     }
-    if (heAiState.heTier) {
-      heHtml += '<span class="he_tag"><strong>档次</strong>' + heEscape(heAiState.heTier) +
-        '<button class="he_tag__x" type="button" data-he-key="tier" aria-label="删除档次">×</button></span>';
+    if (heState.heAiTier) {
+      heHtml += '<span class="he_ai__tag"><strong>档次</strong>' + heEscape(heState.heAiTier) +
+        '<button type="button" data-he-key="tier" aria-label="删除档次条件">×</button></span>';
     }
-    heAiState.heKeywords.forEach(function (heWord, heIndex) {
-      heHtml += '<span class="he_tag">' + heEscape(heWord) +
-        '<button class="he_tag__x" type="button" data-he-key="keyword" data-he-index="' + heIndex +
+    heState.heAiKeywords.forEach(function (heWord, heIndex) {
+      heHtml += '<span class="he_ai__tag"><strong>关键词</strong>' + heEscape(heWord) +
+        '<button type="button" data-he-key="keyword" data-he-index="' + heIndex +
         '" aria-label="删除关键词">×</button></span>';
     });
-    if (heAiState.heDate) {
-      heHtml += '<span class="he_tag"><strong>入住</strong>' + heEscape(heAiState.heDate) + '</span>';
+    if (heState.heAiDate) {
+      heHtml += '<span class="he_ai__tag"><strong>入住</strong>' + heEscape(heState.heAiDate) + '</span>';
     }
-
     heBox.innerHTML = heHtml;
   }
 
@@ -148,54 +383,62 @@
       return;
     }
     heBox.addEventListener('click', function (heEvent) {
-      var heBtn = heEvent.target.closest('.he_tag__x');
+      var heBtn = heEvent.target.closest('button[data-he-key]');
       if (!heBtn) {
         return;
       }
       var heKey = heBtn.getAttribute('data-he-key');
       if (heKey === 'city') {
-        heAiState.heCity = '';
+        heState.heAiCity = '';
+        heSyncCity(heState.heBaseCity);
       } else if (heKey === 'tier') {
-        heAiState.heTier = '';
+        heState.heAiTier = '';
       } else if (heKey === 'keyword') {
-        heAiState.heKeywords.splice(Number(heBtn.getAttribute('data-he-index')), 1);
+        heState.heAiKeywords.splice(Number(heBtn.getAttribute('data-he-index')), 1);
       }
       heRenderTags();
+      console.log('[he-home] 删除 AI 条件：' + heKey, heState);
     });
   }
 
-  function heInitAi() {
-    var heForm = document.getElementById('he_aiForm');
-    var heInput = document.getElementById('he_aiInput');
-    var heBtn = document.getElementById('he_aiBtn');
+  function heShowTip(heText, heIsError) {
     var heTip = document.getElementById('he_aiTip');
-    var heSearchBtn = document.getElementById('he_aiSearch');
-    var heResetBtn = document.getElementById('he_aiReset');
-    if (!heForm || !heInput || !heBtn) {
+    if (!heTip) {
+      return;
+    }
+    heTip.hidden = !heText;
+    heTip.textContent = heText || '';
+    heTip.classList.toggle('he_is-error', Boolean(heIsError));
+  }
+
+  function heInitAi() {
+    var heBtn = document.getElementById('he_aiBtn');
+    var heInput = document.getElementById('he_aiInput');
+    if (!heBtn || !heInput) {
       return;
     }
 
-    heForm.addEventListener('submit', async function (heEvent) {
-      heEvent.preventDefault();
+    async function heParse() {
       var heText = heInput.value.trim();
-
       if (!heText) {
-        heTip.textContent = '请先描述你的住宿需求';
-        heTip.classList.add('he_is-error');
+        heShowTip('请先描述你的住宿需求，例如「杭州出差，想住西湖附近」', true);
+        heInput.focus();
         return;
       }
 
       heBtn.disabled = true;
-      heBtn.textContent = '解析中…';
-      heTip.classList.remove('he_is-error');
-      heTip.textContent = 'AI 正在理解你的需求，请稍候…';
+      heBtn.classList.add('he_is-loading');
+      heBtn.textContent = '解析中';
+      heShowTip('AI 正在理解你的需求…', false);
 
       try {
-        var heResult = await heRequest('/api/ai/parse-query', {
+        var heResponse = await fetch('/api/ai/parse-query', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: heText })
         });
+        var heResult = await heResponse.json();
+        console.log('[he-home] AI 解析请求：', heText);
         console.log('[he-home] AI 解析返回：', heResult);
 
         if (heResult.code !== 0) {
@@ -203,166 +446,195 @@
         }
 
         var heData = heResult.data || {};
-        heAiState.heCity = heData.city || '';
-        heAiState.heTier = heData.brand_tier || '';
-        heAiState.heKeywords = Array.isArray(heData.keywords) ? heData.keywords.slice() : [];
-        heAiState.heDate = heData.checkin_date || '';
+        heState.heAiCity = heData.city || '';
+        heState.heAiTier = heData.brand_tier || '';
+        heState.heAiKeywords = Array.isArray(heData.keywords) ? heData.keywords.slice() : [];
+        heState.heAiDate = heData.checkin_date || '';
+
+        if (heState.heAiCity) {
+          heSyncCity(heState.heAiCity, false);
+        }
         heRenderTags();
 
-        var heHasCondition = heAiState.heCity || heAiState.heTier || heAiState.heKeywords.length;
-        heTip.textContent = heHasCondition
-          ? '解析完成（' + (heData.source === 'llm' ? '大模型' : '本地规则') + '），可点击 × 调整条件'
-          : '未识别到有效条件，请换一种说法';
-        heTip.classList.toggle('he_is-error', !heHasCondition);
+        var heCount = (heState.heAiCity ? 1 : 0) + (heState.heAiTier ? 1 : 0) +
+          heState.heAiKeywords.length + (heState.heAiDate ? 1 : 0);
+        heShowTip(
+          heCount
+            ? '解析完成（' + (heData.source === 'llm' ? '大模型' : '本地规则') + '），识别 ' + heCount + ' 个条件，可点 × 删除'
+            : '没有识别到有效条件，换个说法再试试',
+          !heCount
+        );
       } catch (heError) {
         console.error('[he-home] AI 解析失败：', heError);
-        heTip.textContent = '解析失败：' + heError.message;
-        heTip.classList.add('he_is-error');
+        heShowTip('解析失败：' + heError.message, true);
       } finally {
         heBtn.disabled = false;
-        heBtn.textContent = '解析';
+        heBtn.classList.remove('he_is-loading');
+        heBtn.textContent = 'AI 解析';
+      }
+    }
+
+    heBtn.addEventListener('click', heParse);
+    heInput.addEventListener('keydown', function (heEvent) {
+      if (heEvent.key === 'Enter') {
+        heEvent.preventDefault();
+        heParse();
       }
     });
+  }
 
-    if (heSearchBtn) {
-      heSearchBtn.addEventListener('click', function () {
-        var heHasCondition = heAiState.heCity || heAiState.heTier || heAiState.heKeywords.length;
-        if (!heHasCondition) {
-          heToast('请先解析或输入搜索条件');
-          return;
-        }
-        var heParams = [];
-        if (heAiState.heCity) {
-          heParams.push('city=' + encodeURIComponent(heAiState.heCity));
-        }
-        if (heAiState.heTier) {
-          heParams.push('brand_tier=' + encodeURIComponent(heAiState.heTier));
-        }
-        if (heAiState.heKeywords.length) {
-          heParams.push('keywords=' + encodeURIComponent(heAiState.heKeywords.join(',')));
-        }
-        window.location.href = 'search.html?' + heParams.join('&');
+  /* ---------------- 8. 新客券 ---------------- */
+  function heInitNewUser() {
+    var heCard = document.getElementById('he_newuser');
+    var heClose = document.getElementById('he_newuserClose');
+    var heGet = document.getElementById('he_newuserBtn');
+
+    if (heCard && heClose) {
+      heClose.addEventListener('click', function () {
+        heCard.classList.add('he_is-hide');
+        setTimeout(function () {
+          heCard.hidden = true;
+        }, 260);
+        console.log('[he-home] 关闭新客专享卡');
       });
     }
 
-    if (heResetBtn) {
-      heResetBtn.addEventListener('click', function () {
-        heAiState = { heCity: '', heTier: '', heKeywords: [], heDate: '' };
-        heInput.value = '';
-        heTip.textContent = '';
-        heTip.classList.remove('he_is-error');
-        heRenderTags();
+    if (heGet) {
+      heGet.addEventListener('click', function () {
+        heToast('新客礼包已领取，可在「我的」查看');
+        console.log('[he-home] 领取新客券');
       });
     }
   }
 
-  /* ---------------- 品牌入口 ---------------- */
+  /* ---------------- 9. 玩法卡 ---------------- */
+  function heInitPlay() {
+    var heGrid = document.querySelector('.he_play__grid');
+    if (!heGrid) {
+      return;
+    }
+
+    heGrid.addEventListener('click', function (heEvent) {
+      var heBtn = heEvent.target.closest('.he_play__btn');
+      if (!heBtn) {
+        return;
+      }
+      var heType = heBtn.getAttribute('data-he-play');
+      console.log('[he-home] 玩法点击：' + heType);
+
+      if (heType === 'draw') {
+        var heReward = ['88 积分', '888 积分', '1000 积分', '谢谢参与，明天再来'][Math.floor(Math.random() * 4)];
+        heToast('试手气结果：' + heReward);
+        return;
+      }
+      window.location.href = 'brand.html';
+    });
+  }
+
+  /* ---------------- 10. 华住品牌 ---------------- */
+  function heRenderBrands(heTier) {
+    var heBox = document.getElementById('he_brandList');
+    if (!heBox) {
+      return;
+    }
+    var heTiers = HE_TIER_MAP[heTier] || [];
+    var heList = heBrandData.filter(function (heItem) {
+      return heTiers.indexOf(heItem.he_tier) !== -1;
+    });
+
+    if (!heList.length) {
+      heBox.innerHTML = '<p class="he_tip">该分类品牌即将上线，敬请期待</p>';
+      return;
+    }
+
+    heBox.innerHTML = heList.map(function (heItem) {
+      var heSlogan = HE_BRAND_SLOGANS[heItem.he_name] || String(heItem.he_desc || '').slice(0, 12);
+      var heImg = HE_BRAND_IMGS[Number(heItem.he_id) % HE_BRAND_IMGS.length];
+      return (
+        '<a class="he_brand" href="list.html?brand_tier=' + encodeURIComponent(heItem.he_tier) + '">' +
+          '<img class="he_brand__img" src="' + heImg + '" alt="' + heEscape(heItem.he_name) + '" loading="lazy">' +
+          '<span class="he_brand__mask" aria-hidden="true"></span>' +
+          '<span class="he_brand__name">' + heEscape(heItem.he_name) + '酒店</span>' +
+          '<span class="he_brand__slogan">' + heEscape(heSlogan) + '</span>' +
+        '</a>'
+      );
+    }).join('');
+  }
+
   async function heLoadBrands() {
     var heBox = document.getElementById('he_brandList');
     if (!heBox) {
       return;
     }
     try {
-      var heResult = await heRequest('/api/brands');
+      var heResponse = await fetch('/api/brands');
+      var heResult = await heResponse.json();
       console.log('[he-home] 品牌接口返回：', heResult);
       if (heResult.code !== 0) {
         throw new Error(heResult.msg || '品牌加载失败');
       }
-      var heList = (heResult.data.list || []).slice(0, 8);
-      if (!heList.length) {
-        heBox.innerHTML = '<p class="he_listTip">暂无品牌数据</p>';
-        return;
-      }
-
-      var heHtml = '';
-      heList.forEach(function (heItem) {
-        var heIcon = /^he-icon-[a-z]+$/.test(String(heItem.he_logo || '')) ? heItem.he_logo : 'he-icon-hotel';
-        heHtml +=
-          '<a class="he_brand" href="list.html?brand_tier=' + encodeURIComponent(heItem.he_tier) + '">' +
-            '<span class="he_brand__icon"><svg class="he_icon" aria-hidden="true"><use href="#' + heIcon + '"></use></svg></span>' +
-            '<span class="he_brand__name">' + heEscape(heItem.he_name) + '</span>' +
-          '</a>';
-      });
-      heBox.innerHTML = heHtml;
+      heBrandData = (heResult.data && heResult.data.list) || [];
+      heRenderBrands('中档');
     } catch (heError) {
       console.error('[he-home] 品牌加载失败：', heError);
-      heBox.innerHTML = '<p class="he_listTip">品牌加载失败，请确认后端服务已启动</p>';
+      heBox.innerHTML = '<p class="he_tip">品牌加载失败，请确认后端服务已启动（端口 510）</p>';
     }
   }
 
-  /* ---------------- 为你推荐 ---------------- */
-  function heHotelCard(heItem) {
-    var heScore = Number(heItem.he_score);
-    var heScoreText = heItem.he_score == null ? '—' : (heScore < 1 ? heScore.toFixed(2) : heScore.toFixed(1));
-    var heReason = heItem.he_reason
-      ? '<span class="he_hotel__reason">' + heEscape(heItem.he_reason) + '</span>'
-      : '';
-
-    return (
-      '<a class="he_hotel" href="detail.html?id=' + Number(heItem.he_id) + '" data-he-id="' + Number(heItem.he_id) + '">' +
-        '<img class="he_hotel__cover" src="' + heEscape(heItem.he_cover_img || 'images/he_img_hotel_room.jpg') +
-          '" alt="' + heEscape(heItem.he_name) + '" loading="lazy">' +
-        '<span class="he_hotel__body">' +
-          '<span class="he_hotel__name">' + heEscape(heItem.he_name) + '</span>' +
-          '<span class="he_hotel__meta">' +
-            '<span class="he_hotel__tier">' + heEscape(heItem.he_brand_tier) + '</span>' +
-            '<span>' + heEscape(heItem.he_city) + ' · ' + heEscape(heItem.he_district) + '</span>' +
-            '<span class="he_hotel__score">推荐 ' + heScoreText + '</span>' +
-          '</span>' +
-          heReason +
-          '<span class="he_hotel__foot">' +
-            '<span class="he_hotel__price">¥' + Number(heItem.he_price).toFixed(0) + '<small> 起/晚</small></span>' +
-            '<span class="he_hotel__star">' + Number(heItem.he_star) + ' 星</span>' +
-          '</span>' +
-        '</span>' +
-      '</a>'
-    );
-  }
-
-  // 浏览记录写入（最近的在末尾，最多 5 个）
-  function hePushRecent(heHotelId) {
-    var heRecent = heReadRecent().filter(function (heId) {
-      return heId !== heHotelId;
-    });
-    heRecent.push(heHotelId);
-    localStorage.setItem('he_recent', JSON.stringify(heRecent.slice(-5)));
-  }
-
-  async function heLoadRecommend() {
-    var heBox = document.getElementById('he_recommendList');
-    if (!heBox) {
+  function heInitBrandTabs() {
+    var heTabs = document.getElementById('he_brandTabs');
+    if (!heTabs) {
       return;
     }
-    var heRecent = heReadRecent();
-    var heUrl = '/api/hotels?size=4' + (heRecent.length ? '&recent=' + heRecent.join(',') : '');
-
-    try {
-      var heResult = await heRequest(heUrl);
-      console.log('[he-home] 推荐酒店接口返回：', heResult);
-      if (heResult.code !== 0) {
-        throw new Error(heResult.msg || '推荐加载失败');
-      }
-      var heList = heResult.data.list || [];
-      if (!heList.length) {
-        heBox.innerHTML = '<p class="he_listTip">暂无推荐酒店</p>';
+    heTabs.addEventListener('click', function (heEvent) {
+      var heBtn = heEvent.target.closest('.he_brands__tab');
+      if (!heBtn) {
         return;
       }
-      heBox.innerHTML = heList.map(heHotelCard).join('');
-      heBox.addEventListener('click', function (heEvent) {
-        var heLink = heEvent.target.closest('.he_hotel');
-        if (heLink) {
-          hePushRecent(Number(heLink.getAttribute('data-he-id')));
-        }
-      });
-    } catch (heError) {
-      console.error('[he-home] 推荐加载失败：', heError);
-      heBox.innerHTML = '<p class="he_listTip">推荐加载失败，请确认后端服务已启动（端口 510）</p>';
-    }
+      var heTabList = heTabs.querySelectorAll('.he_brands__tab');
+      for (var heI = 0; heI < heTabList.length; heI++) {
+        var heActive = heTabList[heI] === heBtn;
+        heTabList[heI].classList.toggle('he_is-active', heActive);
+        heTabList[heI].setAttribute('aria-selected', heActive ? 'true' : 'false');
+      }
+      var heTier = heBtn.getAttribute('data-he-tier');
+      heRenderBrands(heTier);
+      console.log('[he-home] 切换品牌档次：' + heTier);
+    });
   }
 
-  heInitCarousel();
+  /* ---------------- 11. 吸顶迷你栏 ---------------- */
+  function heInitSticky() {
+    var heMinibar = document.getElementById('he_minibar');
+    if (!heMinibar) {
+      return;
+    }
+
+    function heOnScroll() {
+      var heShow = window.scrollY > 190;
+      if (heMinibar.classList.contains('he_is-show') === heShow) {
+        return;
+      }
+      heMinibar.classList.toggle('he_is-show', heShow);
+      heMinibar.setAttribute('aria-hidden', heShow ? 'false' : 'true');
+    }
+
+    window.addEventListener('scroll', heOnScroll, { passive: true });
+    heOnScroll();
+  }
+
+  /* ---------------- 启动 ---------------- */
+  heInitHeader();
+  heInitDates();
+  heInitTabs();
+  heInitCity();
+  heInitChips();
+  heInitQuery();
   heInitTagRemove();
   heInitAi();
+  heInitNewUser();
+  heInitPlay();
+  heInitBrandTabs();
   heLoadBrands();
-  heLoadRecommend();
+  heInitSticky();
 })();

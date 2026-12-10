@@ -6,166 +6,300 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1d3a">
+  <meta name="theme-color" content="#241c45">
   <title>首页 | 华住会</title>
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/he_home.css">
 </head>
 <body data-he-page="home">
-  <div class="he_app">
-    <!-- 顶部深蓝区：品牌栏 + 轮播 + 自然语言搜索（canvas 星空背景） -->
+  <div class="he_app" id="he_app">
+
+    <!-- 1. 顶部山景头图 -->
     <section class="he_hero">
-      <canvas id="he_starfield" class="he_starfield" aria-hidden="true"></canvas>
+      <div class="he_hero__top">
+        <div class="he_hero__greet">
+          <p class="he_hero__hello" id="he_hello">晚上好，尊敬的客人</p>
+          <a class="he_hero__login" id="he_loginBtn" href="login.html?redirect=index.html">登录/注册</a>
+        </div>
+        <button class="he_hero__scan" id="he_scanBtn" type="button" aria-label="扫一扫">
+          <svg class="he_icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9"/>
+            <path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9"/>
+            <path d="M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15"/>
+            <path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/>
+            <path d="M4 12h16"/>
+          </svg>
+        </button>
+      </div>
+    </section>
 
-      <header class="he_brandbar">
-        <a class="he_brandbar__logo" href="index.html">
-          <span class="he_brandbar__mark">华</span>
-          <span>
-            <span class="he_brandbar__title">华住会</span>
-            <span class="he_brandbar__sub">H REWARDS</span>
-          </span>
-        </a>
-        <a class="he_brandbar__btn" href="search.html" aria-label="搜索">
-          <svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg>
-        </a>
-      </header>
+    <!-- 2. 白色悬浮预订卡 -->
+    <section class="he_book" id="he_book">
+      <div class="he_book__tabs" id="he_bookTabs" role="tablist" aria-label="预订类型">
+        <button class="he_book__tab he_is-active" type="button" role="tab" aria-selected="true" data-he-tab="国内/国际">国内/国际</button>
+        <button class="he_book__tab" type="button" role="tab" aria-selected="false" data-he-tab="时租房">时租房</button>
+        <button class="he_book__tab" type="button" role="tab" aria-selected="false" data-he-tab="旅居">旅居</button>
+      </div>
 
-      <div class="he_carousel" id="he_carousel">
-        <div class="he_carousel__track" id="he_carouselTrack">
-          <div class="he_carousel__slide">
-            <img src="images/he_img_hotel_lobby.jpg" alt="酒店大堂">
-            <div class="he_carousel__mask">
-              <span class="he_carousel__kicker">MEMBER PRIVILEGE</span>
-              <strong class="he_carousel__title">会员专享价，入住即享积分</strong>
-            </div>
-          </div>
-          <div class="he_carousel__slide">
-            <img src="images/he_img_shanghai_bund.jpg" alt="上海外滩">
-            <div class="he_carousel__mask">
-              <span class="he_carousel__kicker">CITY LANDMARK</span>
-              <strong class="he_carousel__title">住进城市地标，看外滩夜色</strong>
-            </div>
-          </div>
-          <div class="he_carousel__slide">
-            <img src="images/he_img_hotel_room.jpg" alt="酒店客房">
-            <div class="he_carousel__mask">
-              <span class="he_carousel__kicker">QUALITY ROOM</span>
-              <strong class="he_carousel__title">品质客房，睡进旅途每一晚</strong>
-            </div>
-          </div>
-          <div class="he_carousel__slide">
-            <img src="images/he_img_guangzhou_night.jpg" alt="广州夜景">
-            <div class="he_carousel__mask">
-              <span class="he_carousel__kicker">NIGHT VIEW</span>
-              <strong class="he_carousel__title">江景与夜色，同框入梦</strong>
-            </div>
+      <div class="he_book__row">
+        <div class="he_city">
+          <button class="he_city__btn" id="he_cityBtn" type="button" aria-expanded="false" aria-label="选择城市">
+            <span id="he_cityText">上海</span>
+            <svg class="he_icon he_city__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+          <div class="he_city__panel" id="he_cityPanel" hidden>
+            <button type="button" data-he-city="上海">上海</button>
+            <button type="button" data-he-city="北京">北京</button>
+            <button type="button" data-he-city="杭州">杭州</button>
+            <button type="button" data-he-city="广州">广州</button>
+            <button type="button" data-he-city="深圳">深圳</button>
+            <button type="button" data-he-city="成都">成都</button>
+            <button type="button" data-he-city="南京">南京</button>
+            <button type="button" data-he-city="武汉">武汉</button>
           </div>
         </div>
-        <div class="he_carousel__dots" id="he_carouselDots"></div>
+        <div class="he_search">
+          <input class="he_search__input" id="he_keyword" type="text" placeholder="上海新国际博览中心" autocomplete="off" aria-label="搜索酒店、商圈或地标">
+          <button class="he_search__eye" id="he_eyeBtn" type="button" aria-label="查看搜索提示">
+            <svg class="he_icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+              <circle cx="12" cy="12" r="2.8"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <form class="he_ai" id="he_aiForm" autocomplete="off">
-        <input class="he_ai__input" id="he_aiInput" type="text"
-               placeholder="试试：杭州出差，想住西湖附近" aria-label="自然语言搜索">
-        <button class="he_ai__btn" id="he_aiBtn" type="submit">解析</button>
-      </form>
+      <div class="he_book__dates">
+        <div class="he_date">
+          <span class="he_date__label">今天入住</span>
+          <strong class="he_date__value" id="he_inDate">12月10日</strong>
+        </div>
+        <span class="he_date__gap">—1晚—</span>
+        <div class="he_date">
+          <span class="he_date__label">明天离店</span>
+          <strong class="he_date__value" id="he_outDate">12月11日</strong>
+        </div>
+        <button class="he_date__filter" id="he_priceBtn" type="button">品牌/价格</button>
+      </div>
 
-      <div class="he_aiTags" id="he_aiTags"></div>
-      <p class="he_ai__tip" id="he_aiTip"></p>
+      <div class="he_chips" id="he_chips">
+        <button class="he_chip" type="button" data-he-city="上海" data-he-kw="长寿路">上海·长寿路</button>
+        <button class="he_chip" type="button" data-he-city="大连" data-he-kw="桔子">大连·桔子</button>
+        <button class="he_chip" type="button" data-he-city="上海" data-he-kw="周边">上海周边</button>
+        <button class="he_chip" type="button" data-he-city="上海" data-he-kw="静安寺">静安寺</button>
+        <button class="he_chip" type="button" data-he-city="上海" data-he-kw="外滩">外滩</button>
+      </div>
 
-      <div class="he_aiActions">
-        <button class="he_btn he_btn--gold" id="he_aiSearch" type="button">搜索这些条件</button>
-        <button class="he_btn he_btn--ghost" id="he_aiReset" type="button">清空</button>
+      <button class="he_book__query" id="he_queryBtn" type="button">查 询</button>
+      <p class="he_book__promise">安心订 贵即赔 <span aria-hidden="true">›</span></p>
+
+      <!-- AI 自然语言解析 -->
+      <div class="he_ai">
+        <div class="he_ai__row">
+          <input class="he_ai__input" id="he_aiInput" type="text" autocomplete="off"
+                 placeholder="试试：杭州出差，想住西湖附近，有健身房" aria-label="用一句话描述住宿需求">
+          <button class="he_ai__btn" id="he_aiBtn" type="button">AI 解析</button>
+        </div>
+        <div class="he_ai__tags" id="he_aiTags"></div>
+        <p class="he_ai__tip" id="he_aiTip" hidden></p>
       </div>
     </section>
 
-    <!-- 品牌快捷入口 -->
-    <section class="he_section">
-      <div class="he_section__head">
-        <h2 class="he_section__title">品牌矩阵</h2>
-        <a class="he_section__more" href="brand.html">全部品牌
-          <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
+    <!-- 3. 新客专享 -->
+    <section class="he_card he_newuser" id="he_newuser">
+      <button class="he_newuser__close" id="he_newuserClose" type="button" aria-label="关闭新客专享">×</button>
+      <div class="he_newuser__head">
+        <strong>新客专享</strong>
+        <em>超值惊喜好礼</em>
+      </div>
+      <div class="he_newuser__body">
+        <div class="he_coupon"><strong>85折券</strong><span>首单立享</span></div>
+        <div class="he_coupon"><strong>¥50</strong><span>立减券x2</span></div>
+        <div class="he_coupon"><strong>¥20</strong><span>立减券x2</span></div>
+        <div class="he_coupon"><strong>300积分</strong><span>积分券</span></div>
+        <button class="he_newuser__btn" id="he_newuserBtn" type="button">立即领取</button>
+      </div>
+    </section>
+
+    <!-- 4. 四宫格快捷入口 -->
+    <section class="he_quick">
+      <a class="he_quick__item" href="brand.html">
+        <span class="he_quick__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-star"></use></svg></span>
+        <span class="he_quick__name">礼遇卡</span>
+      </a>
+      <a class="he_quick__item" href="search.html">
+        <span class="he_quick__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg></span>
+        <span class="he_quick__name">企业预订</span>
+      </a>
+      <a class="he_quick__item" href="list.html">
+        <span class="he_quick__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-image"></use></svg></span>
+        <span class="he_quick__name">华住商城</span>
+      </a>
+      <a class="he_quick__item" href="gallery.html">
+        <span class="he_quick__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg></span>
+        <span class="he_quick__name">逛逛</span>
+      </a>
+    </section>
+
+    <!-- 5. 紫色渐变活动 banner -->
+    <a class="he_promo" href="brand.html">
+      <span class="he_promo__left">
+        <strong>分享重新 领卡有礼</strong>
+        <span>活动时间 12月1日-12月31日</span>
+      </span>
+      <span class="he_promo__right">
+        <span>邀请入住得500积分</span>
+        <span>瓜分千万积分奖池</span>
+        <span>抽18888积分</span>
+      </span>
+    </a>
+
+    <!-- 6. 登录 / 我的玩法卡 -->
+    <section class="he_card he_play">
+      <div class="he_play__head">
+        <span class="he_play__logo" aria-hidden="true">H</span>
+        <a class="he_play__login" id="he_playLogin" href="login.html?redirect=index.html">登录/注册</a>
+        <a class="he_play__more" href="brand.html">更多玩法 <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="he_play__grid">
+        <div class="he_play__item">
+          <strong class="he_play__name">月月领券</strong>
+          <span class="he_play__sub">每月1号见</span>
+          <span class="he_play__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-star"></use></svg></span>
+          <button class="he_play__btn" type="button" data-he-play="coupon">去领券</button>
+        </div>
+        <div class="he_play__item">
+          <strong class="he_play__name">积分乐园</strong>
+          <span class="he_play__sub">抽10000积分</span>
+          <span class="he_play__icon he_play__icon--gold"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-location"></use></svg></span>
+          <button class="he_play__btn" type="button" data-he-play="draw">试手气</button>
+        </div>
+        <div class="he_play__item">
+          <strong class="he_play__name">新年卡</strong>
+          <span class="he_play__sub">2027积分相见</span>
+          <span class="he_play__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-calendar"></use></svg></span>
+          <button class="he_play__btn" type="button" data-he-play="buy">去购买</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 活动优惠 -->
+    <section class="he_offers">
+      <h2 class="he_title">活动优惠</h2>
+      <div class="he_offers__grid">
+        <a class="he_offer" href="list.html?city=上海">
+          <img class="he_offer__img" src="images/he_img_shanghai_bund.jpg" alt="天天特惠 上海外滩" loading="lazy">
+          <span class="he_offer__mask" aria-hidden="true"></span>
+          <span class="he_offer__title">天天特惠 <em>随时退</em></span>
+          <span class="he_offer__tag">上海</span>
+          <span class="he_offer__desc">会员专享8.6折起</span>
+        </a>
+        <a class="he_offer" href="list.html?city=广州">
+          <img class="he_offer__img" src="images/he_img_guangzhou_night.jpg" alt="度假频道" loading="lazy">
+          <span class="he_offer__mask" aria-hidden="true"></span>
+          <span class="he_offer__title">度假频道</span>
+          <span class="he_offer__desc">领券立减100元</span>
+        </a>
+        <a class="he_offer" href="gallery.html">
+          <img class="he_offer__img" src="images/gallery/he_gallery_05.svg" alt="特色酒店" loading="lazy">
+          <span class="he_offer__mask" aria-hidden="true"></span>
+          <span class="he_offer__title">特色酒店</span>
+          <span class="he_offer__tag">抢！联合好礼</span>
+          <span class="he_offer__desc">新户办卡免费领枕头</span>
+        </a>
+        <a class="he_offer" href="list.html?brand_tier=中高档">
+          <img class="he_offer__img" src="images/he_img_hotel_room.jpg" alt="超值特权卡" loading="lazy">
+          <span class="he_offer__mask" aria-hidden="true"></span>
+          <span class="he_offer__title">超值特权卡 <em>限量购</em></span>
+          <span class="he_offer__tag">每周一秒杀</span>
+          <span class="he_offer__desc">享升房|早餐|延退</span>
         </a>
       </div>
-      <div class="he_brands" id="he_brandList">
-        <span class="he_listTip">品牌加载中…</span>
+    </section>
+
+    <!-- 8. 华住品牌 -->
+    <section class="he_brands">
+      <h2 class="he_title">华住品牌</h2>
+      <div class="he_brands__tabs" id="he_brandTabs" role="tablist" aria-label="品牌档次">
+        <button class="he_brands__tab" type="button" role="tab" aria-selected="false" data-he-tier="奢华">奢华</button>
+        <button class="he_brands__tab" type="button" role="tab" aria-selected="false" data-he-tier="高档">高档</button>
+        <button class="he_brands__tab" type="button" role="tab" aria-selected="false" data-he-tier="精选">精选</button>
+        <button class="he_brands__tab he_is-active" type="button" role="tab" aria-selected="true" data-he-tier="中档">中档</button>
+        <button class="he_brands__tab" type="button" role="tab" aria-selected="false" data-he-tier="国民">国民</button>
+        <button class="he_brands__tab" type="button" role="tab" aria-selected="false" data-he-tier="旅居">旅居</button>
+      </div>
+      <div class="he_brands__scroll" id="he_brandList">
+        <p class="he_tip">品牌加载中…</p>
       </div>
     </section>
 
-    <!-- 为你推荐 -->
-    <section class="he_section">
-      <div class="he_section__head">
-        <h2 class="he_section__title">为你推荐</h2>
-        <a class="he_section__more" href="list.html">全部酒店
-          <svg class="he_icon" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
-        </a>
-      </div>
-      <div id="he_recommendList">
-        <p class="he_listTip">正在为你挑选酒店…</p>
+    <!-- 9. 了解华住会 -->
+    <section class="he_card he_about">
+      <p class="he_about__kicker">了解华住会</p>
+      <div class="he_about__row">
+        <span class="he_about__logo" aria-hidden="true">H</span>
+        <div class="he_about__body">
+          <strong class="he_about__title">华住会，成就美好旅程</strong>
+          <p class="he_about__desc">30+品牌，13000+酒店尊享会员权益，等你解锁</p>
+          <a class="he_about__more" href="brand.html">即刻探索 <span aria-hidden="true">›</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- 更多页面 -->
-    <section class="he_section">
-      <div class="he_section__head">
-        <h2 class="he_section__title">更多页面</h2>
-      </div>
-      <a class="he_more__item" href="database.html">
-        <span class="he_more__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-database"></use></svg></span>
-        <span class="he_more__text">
-          <span class="he_more__name">数据库连接</span>
-          <span class="he_more__desc">测试 MySQL 连接状态</span>
-        </span>
-        <svg class="he_icon he_more__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
-      </a>
-      <a class="he_more__item" href="hotels.html">
-        <span class="he_more__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg></span>
-        <span class="he_more__text">
-          <span class="he_more__name">酒店列表（接口演示）</span>
-          <span class="he_more__desc">按城市与关键词查询酒店</span>
-        </span>
-        <svg class="he_icon he_more__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
-      </a>
-      <a class="he_more__item" href="news.html">
-        <span class="he_more__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-news"></use></svg></span>
-        <span class="he_more__text">
-          <span class="he_more__name">科技新闻</span>
-          <span class="he_more__desc">数据库中的新闻列表</span>
-        </span>
-        <svg class="he_icon he_more__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
-      </a>
-      <a class="he_more__item" href="gallery.html">
-        <span class="he_more__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-image"></use></svg></span>
-        <span class="he_more__text">
-          <span class="he_more__name">图文列表</span>
-          <span class="he_more__desc">本地 SVG 插图的图文数据</span>
-        </span>
-        <svg class="he_icon he_more__arrow" aria-hidden="true"><use href="#he-icon-arrow"></use></svg>
-      </a>
-    </section>
-
+    <!-- 10. 页脚 -->
     <footer class="he_footer">
-      <p>何昊岩 · 24001010510 · 高级网页设计</p>
-      <p>© 2026 华住会 移动端演示</p>
+      <p class="he_footer__promise">
+        <svg class="he_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5 19 6v5.5c0 4.3-3 7.3-7 9-4-1.7-7-4.7-7-9V6Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        官网低价保障
+      </p>
+      <p class="he_footer__points">
+        <span>低价保证</span><i aria-hidden="true">·</i><span>权益丰富</span><i aria-hidden="true">·</i><span>官方渠道优先服务</span>
+      </p>
+      <p class="he_footer__more">
+        更多页面：
+        <a href="database.html">数据库</a>
+        <a href="hotels.html">酒店列表</a>
+        <a href="news.html">科技新闻</a>
+        <a href="gallery.html">图文列表</a>
+      </p>
+      <p class="he_footer__copy">何昊岩 · 24001010510 · 高级网页设计</p>
     </footer>
   </div>
 
-  <!-- 底部导航 -->
+  <!-- 吸顶迷你预订栏 -->
+  <div class="he_minibar" id="he_minibar" aria-hidden="true">
+    <span class="he_minibar__city" id="he_miniCity">上海</span>
+    <span class="he_minibar__dates">
+      <span><i>住</i><b id="he_miniIn">12-10</b></span>
+      <span><i>离</i><b id="he_miniOut">12-11</b></span>
+    </span>
+    <span class="he_minibar__kw" id="he_miniKw">外滩</span>
+    <button class="he_minibar__btn" id="he_miniQuery" type="button">查询</button>
+  </div>
+
+  <!-- 11. 固定底部导航 -->
   <nav class="he_bottomnav" aria-label="底部导航">
     <a class="he_bottomnav__item he_is-active" href="index.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg>
-      <span>首页</span>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-home"></use></svg></span>
+      <span>推荐</span>
     </a>
-    <a class="he_bottomnav__item" href="list.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-hotel"></use></svg>
-      <span>酒店</span>
+    <a class="he_bottomnav__item he_has-dot" href="list.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-image"></use></svg></span>
+      <span>商城</span>
     </a>
     <a class="he_bottomnav__item" href="search.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-search"></use></svg>
-      <span>搜索</span>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-phone"></use></svg></span>
+      <span>服务</span>
+    </a>
+    <a class="he_bottomnav__item" href="brand.html">
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-star"></use></svg></span>
+      <span>会员</span>
     </a>
     <a class="he_bottomnav__item" href="profile.html">
-      <svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg>
+      <span class="he_bottomnav__icon"><svg class="he_icon" aria-hidden="true"><use href="#he-icon-user"></use></svg></span>
       <span>我的</span>
     </a>
   </nav>
@@ -173,7 +307,6 @@
   <div class="he_toast" id="he_toast" role="status"></div>
 
   <script src="fonts/iconfont.js"></script>
-  <script src="js/he_starfield.js"></script>
   <script src="js/he_home.js"></script>
 </body>
 </html>

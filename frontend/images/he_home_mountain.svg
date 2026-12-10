@@ -1,0 +1,66 @@
+<!-- 姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="紫色夜空下的雪山剪影">
+  <defs>
+    <linearGradient id="he_home_sky" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#191430"/>
+      <stop offset="0.42" stop-color="#332955"/>
+      <stop offset="0.72" stop-color="#5b4a86"/>
+      <stop offset="1" stop-color="#8a74b8"/>
+    </linearGradient>
+    <radialGradient id="he_home_glow" cx="0.82" cy="0.62" r="0.6">
+      <stop offset="0" stop-color="#c3a9ee" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#c3a9ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="he_home_far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d7bb6"/>
+      <stop offset="1" stop-color="#61518c"/>
+    </linearGradient>
+    <linearGradient id="he_home_mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#54456f"/>
+      <stop offset="1" stop-color="#3b3054"/>
+    </linearGradient>
+    <linearGradient id="he_home_near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2344"/>
+      <stop offset="1" stop-color="#191330"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#he_home_sky)"/>
+  <rect width="480" height="320" fill="url(#he_home_glow)"/>
+
+  <!-- 星点 -->
+  <g fill="#ffffff">
+    <circle cx="34" cy="38" r="1.3" opacity="0.75"/>
+    <circle cx="78" cy="66" r="0.9" opacity="0.55"/>
+    <circle cx="126" cy="30" r="1.1" opacity="0.7"/>
+    <circle cx="168" cy="72" r="0.8" opacity="0.45"/>
+    <circle cx="214" cy="42" r="1.2" opacity="0.65"/>
+    <circle cx="262" cy="88" r="0.9" opacity="0.5"/>
+    <circle cx="306" cy="36" r="1.4" opacity="0.7"/>
+    <circle cx="352" cy="72" r="0.8" opacity="0.45"/>
+    <circle cx="398" cy="46" r="1.1" opacity="0.6"/>
+    <circle cx="438" cy="92" r="0.9" opacity="0.5"/>
+    <circle cx="456" cy="34" r="1.2" opacity="0.65"/>
+    <circle cx="102" cy="108" r="0.7" opacity="0.4"/>
+    <circle cx="284" cy="126" r="0.8" opacity="0.35"/>
+    <circle cx="418" cy="132" r="0.7" opacity="0.3"/>
+  </g>
+
+  <!-- 远山（带雪线） -->
+  <path d="M0 226 L36 182 L70 212 L106 158 L142 210 L178 176 L214 218 L252 162 L288 206 L326 178 L364 214 L402 184 L440 216 L480 192 L480 320 L0 320 Z"
+        fill="url(#he_home_far)" opacity="0.9"/>
+  <path d="M106 158 L118 176 L128 170 L140 182 L106 190 L88 178 Z" fill="#e7def8" opacity="0.55"/>
+  <path d="M252 162 L264 180 L274 174 L286 188 L252 194 L234 180 Z" fill="#e7def8" opacity="0.5"/>
+  <path d="M364 214 L374 226 L382 220 L392 230 L364 234 L350 224 Z" fill="#e7def8" opacity="0.35"/>
+
+  <!-- 中山 -->
+  <path d="M0 260 L48 216 L88 250 L132 208 L180 252 L226 218 L272 256 L316 220 L358 254 L404 224 L446 258 L480 238 L480 320 L0 320 Z"
+        fill="url(#he_home_mid)"/>
+
+  <!-- 近山 -->
+  <path d="M0 296 L56 262 L104 292 L154 260 L208 296 L262 266 L312 298 L364 268 L418 300 L480 272 L480 320 L0 320 Z"
+        fill="url(#he_home_near)"/>
+
+  <!-- 山脚雾化 -->
+  <rect x="0" y="286" width="480" height="34" fill="#140f26" opacity="0.55"/>
+</svg>
