@@ -1,0 +1,18 @@
+阶段2： git提交。需求分析，solo模式的/spec或/plan方式下进行系统规划，扩展确定。
+项目题目：华住会
+项目：移动端
+告知ai的功能：
+git仓库地址：https://github.com/hhy-510/hhy-2026
+硅基流动 api-key: curl --request POST \
+  --url https://api.siliconflow.cn/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello, please introduce yourself."}
+    ]
+  }'
+
+首页仿照首页.jpg完成，暂时忽略此行。
