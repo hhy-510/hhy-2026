@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+姓名：何昊岩 | 学号：24001010510 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星轨摄影社区 | 何昊岩 24001010510</title>
+  <link rel="stylesheet" href="css/he_index.css">
+</head>
+<body>
+  <!-- canvas 星空背景动画 -->
+  <canvas id="he_starfield" class="he_starfield"></canvas>
+  <div class="he_glow he_glow--cyan" aria-hidden="true"></div>
+  <div class="he_glow he_glow--violet" aria-hidden="true"></div>
+
+  <div class="he_page">
+    <header class="he_header">
+      <a class="he_logo" href="index.html">
+        <span class="he_logo__mark">何</span>
+        <span class="he_logo__text">
+          <span class="he_logo__title">星轨摄影社区</span>
+          <span class="he_logo__sub">STARRY TRAIL · CAMPUS PHOTOGRAPHY</span>
+        </span>
+      </a>
+
+      <div class="he_profile">
+        <span class="he_profile__item"><em>姓名</em>何昊岩</span>
+        <span class="he_profile__item"><em>学号</em>24001010510</span>
+        <span class="he_profile__item he_profile__item--tag"><em>项目类别</em>自选</span>
+      </div>
+    </header>
+
+    <main class="he_main">
+      <section class="he_hero">
+        <p class="he_hero__eyebrow">HIGH-LEVEL WEB DESIGN · 课程项目</p>
+        <h1 class="he_hero__title">把夜空<span>装进</span>页面</h1>
+        <p class="he_hero__desc">
+          星轨摄影社区是一个面向校园摄影爱好者的作品分享与活动交流平台。
+          本页为项目首页，集中展示项目信息与所有已完成页面的导航入口。
+        </p>
+      </section>
+
+      <nav class="he_nav" aria-label="已完成页面导航">
+        <div class="he_nav__head">
+          <h2 class="he_nav__title">页面导航</h2>
+          <span class="he_nav__count">已完成 <strong id="he_pageCount">1</strong> 个页面</span>
+        </div>
+
+        <ul class="he_nav__list">
+          <li>
+            <a class="he_nav__link" href="index.html">
+              <span class="he_nav__index">01</span>
+              <span class="he_nav__body">
+                <span class="he_nav__name">首页 <span class="he_nav__badge">当前页</span></span>
+                <span class="he_nav__desc">项目总览 · 信息展示 · 页面导航入口</span>
+              </span>
+              <span class="he_nav__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <div class="he_nav__link he_nav__link--disabled">
+              <span class="he_nav__index">··</span>
+              <span class="he_nav__body">
+                <span class="he_nav__name">更多页面开发中</span>
+                <span class="he_nav__desc">新页面完成后将在此处追加超链接入口</span>
+              </span>
+              <span class="he_nav__arrow" aria-hidden="true">···</span>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </main>
+
+    <footer class="he_footer">
+      <span>何昊岩 · 24001010510</span>
+      <span>© 2026 星轨摄影社区</span>
+    </footer>
+  </div>
+
+  <script src="js/he_starfield.js"></script>
+</body>
+</html>

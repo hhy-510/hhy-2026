@@ -1,0 +1,16 @@
+{
+  "name": "he-photography-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "星轨摄影社区后端服务（何昊岩 24001010510）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}
