@@ -4,7 +4,7 @@
 
 const HE_LLM_URL = 'https://api.siliconflow.cn/v1/chat/completions';
 const HE_LLM_MODEL = 'deepseek-ai/DeepSeek-V4-Flash';
-const HE_LLM_TIMEOUT = 15000;
+const HE_LLM_TIMEOUT = 30000;
 
 // 城市白名单（本地规则解析使用）
 const HE_CITIES = ['上海', '北京', '杭州', '成都', '广州', '深圳', '南京', '武汉', '苏州', '西安'];
@@ -100,7 +100,8 @@ async function heParseByLlm(heText) {
     });
 
     if (!heResponse.ok) {
-      throw new Error(`大模型接口返回 HTTP ${heResponse.status}`);
+      const heBody = await heResponse.text().catch(() => '');
+      throw new Error(`大模型接口返回 HTTP ${heResponse.status}：${heBody.slice(0, 200)}`);
     }
 
     const heJson = await heResponse.json();

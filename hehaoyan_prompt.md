@@ -135,3 +135,57 @@ https://www.hworld.com/download根据华住会pc端网址，做出移动端其�
 
 `d:\高级网页设计\24001010510-何昊岩\高级网页设计I 三级项目报告2026.doc`根据项目内容填写项目报告
 使用已有格式，直接填写此模版，不确定的地方标红，截图自己截。
+
+---
+
+## 2026-12-12 13:09:34 | DeepSeek-V4.1-Flash
+
+`d:\高级网页设计\24001010510-何昊岩\高级网页设计I  网页元素设计 项目报告.doc`d:\高级网页设计\24001010510-何昊岩\高级网页设计I 实验指导书 网页元素设计.docx`根据项目内容和指导书内容填写项目报告使用已有格式，直接填写此模版，不确定的地方标红，截图自己截。
+
+---
+
+## 2026-12-13 22:01:34 | DeepSeek-V4.1-Flash
+
+配置硅基流动 API Key 到 backend/.env（SILICONFLOW_API_KEY，密钥不落代码）；将大模型调用超时由 15s 调整为 30s 并补充失败响应体日志；实测 /api/ai/parse-query 返回 source=llm。
+
+## 2026-12-14 13:20:11 | DeepSeek-V4.1-Flash
+
+http://localhost:510大开这个链接（启动后端服务并打开首页）
+
+---
+
+## 2026-12-14 13:34:19 | DeepSeek-V4.1-Flash
+
+好的，排查品牌加载失败的问题（定位为 MySQL 未启动导致 /api/brands 返回 ECONNREFUSED，启动 D:\mysql 便携版 MySQL 后恢复）
+
+---
+
+## 2026-12-14 13:52:07 | DeepSeek-V4.1-Flash
+
+老师是让展示前端和后端，并且能实现在后端修改前端能发生改变（实测：PUT /api/admin/brands/3 修改品牌名称与描述 → 刷新首页品牌卡片同步变化，随后已还原原数据）
+
+---
+
+## 2026-12-14 14:02:41 | DeepSeek-V4.1-Flash
+
+怎么改品牌名称，给我具体步骤（输出后台管理页 / 直接改 MySQL / 命令行调 PUT /api/admin/brands/:id 三种步骤，并实测登录+Powershell 改品牌接口可用）
+
+---
+
+## 2026-12-14 14:14:53 | DeepSeek-V4.1-Flash
+
+老师让展示接口，在哪怎么看（说明 backend/he_interface.md 接口文档、routes 代码位置、浏览器/F12/PowerShell 三种查看方式，并实测 health/brands/hotels/news/gallery/ai-parse-query 返回）
+
+---
+
+## 2026-12-14 14:22:36 | DeepSeek-V4.1-Flash
+
+好的，执行吧（浏览器逐个打开 /api/health、/api/brands、/api/hotels、/api/hotels/1、/api/news、/api/gallery 并截图，归档到 .screenshots/api-demo/）
+
+---
+
+## 2026-12-14 14:31:18 | DeepSeek-V4.1-Flash
+
+我要操作给老师看，具体步骤（输出课前准备、前后端结构、F12 看接口、后台改品牌→前台变化、AI 解析亮点、文档收尾与故障补救的演示流程）
+
+---
