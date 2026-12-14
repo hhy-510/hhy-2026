@@ -165,7 +165,7 @@
       }
       console.error('[he-list] 获取酒店列表失败：', heError);
       heListBox.innerHTML = '<p class="he_listTip he_is-error">加载失败：' + heEscape(heError.message) +
-        '<br>请确认后端服务已启动（端口 510）</p>';
+        '<br>请确认后端服务已启动（端口 8510）</p>';
       hePrevBtn.disabled = true;
       heNextBtn.disabled = true;
     }

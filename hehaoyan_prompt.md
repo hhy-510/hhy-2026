@@ -201,3 +201,9 @@ http://localhost:510大开这个链接（启动后端服务并打开首页）
 发布成直接可以进入网站的（部署演示版到 https://37pntocxgwy2jrlngqw.traesite.cn，FunctionWeb nodejs20，数据取自本地 MySQL 快照，后台修改保存在进程内存中）
 
 ---
+
+## 2026-12-14 15:23:10 | DeepSeek-V4.1-Flash
+
+端口改成8510（backend/.env PORT=8510、app.js 默认端口改为 8510、start.bat 健康检查与首页地址改为 8510、前端错误提示与 readme/AGENTS 文档同步）
+
+---

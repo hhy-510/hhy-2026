@@ -178,7 +178,7 @@
       }, 600);
     } catch (heError) {
       console.error('[he-auth] 请求异常：', heError);
-      heFormError.textContent = '网络异常，请确认后端服务已启动（端口 510）';
+      heFormError.textContent = '网络异常，请确认后端服务已启动（端口 8510）';
     } finally {
       heSubmit.disabled = false;
       heSubmit.textContent = heOriginText;

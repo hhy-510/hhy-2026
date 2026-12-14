@@ -255,7 +255,7 @@
       heLoadFavoriteState();
     } catch (heError) {
       console.error('[he-detail] 获取详情失败：', heError);
-      heShowError('请求失败，请确认后端服务已启动（端口 510）');
+      heShowError('请求失败，请确认后端服务已启动（端口 8510）');
     }
   }
 

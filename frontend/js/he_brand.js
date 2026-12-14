@@ -108,7 +108,7 @@
     } catch (heError) {
       console.error('[he-brand] 品牌加载失败：', heError);
       heGroupsBox.innerHTML = '<p class="he_tip he_is-error">品牌加载失败：' + heEscape(heError.message) +
-        '<br>请确认后端服务已启动（端口 510）</p>';
+        '<br>请确认后端服务已启动（端口 8510）</p>';
     }
   }
 

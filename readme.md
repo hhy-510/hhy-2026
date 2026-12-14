@@ -29,7 +29,7 @@
 │   ├── fonts/
 │   └── images/
 └── backend/                # 后端服务
-    ├── app.js              # 入口（端口 510、跨域、静态托管）
+    ├── app.js              # 入口（端口 8510、跨域、静态托管）
     ├── routes/             # 路由层
     ├── controllers/        # 控制器层
     ├── models/             # 数据模型层
@@ -75,4 +75,4 @@ cnpm i          # 或 npm i
 node app.js
 ```
 
-浏览器访问 <http://localhost:510>，接口示例：<http://localhost:510/api/health>。
+浏览器访问 <http://localhost:8510>，接口示例：<http://localhost:8510/api/health>。

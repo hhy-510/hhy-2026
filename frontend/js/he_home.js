@@ -577,7 +577,7 @@
       heRenderBrands('中档');
     } catch (heError) {
       console.error('[he-home] 品牌加载失败：', heError);
-      heBox.innerHTML = '<p class="he_tip">品牌加载失败，请确认后端服务已启动（端口 510）</p>';
+      heBox.innerHTML = '<p class="he_tip">品牌加载失败，请确认后端服务已启动（端口 8510）</p>';
     }
   }
 

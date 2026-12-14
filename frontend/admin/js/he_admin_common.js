@@ -56,7 +56,7 @@ async function heFetchData(url, options) {
     heResponse = await fetch(url, heOptions);
   } catch (heError) {
     console.error('[he-admin] 网络请求失败：', url, heError);
-    throw new Error('网络请求失败，请确认后端服务已启动（端口 510）');
+    throw new Error('网络请求失败，请确认后端服务已启动（端口 8510）');
   }
 
   var heResult;

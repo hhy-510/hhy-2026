@@ -18,7 +18,7 @@ const heFavoriteRoutes = require('./routes/he_favorite');
 const heAdminRoutes = require('./routes/he_admin');
 
 const heApp = express();
-const hePort = Number(process.env.PORT) || 510;
+const hePort = Number(process.env.PORT) || 8510;
 
 // 支持所有跨域访问
 heApp.use(cors());

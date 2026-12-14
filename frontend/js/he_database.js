@@ -67,7 +67,7 @@
       }
     } catch (heError) {
       console.error('[he-db] 请求异常：', heError);
-      heRenderStatus('error', '请求失败，请确认后端服务已启动（端口 510）', String(heError.message || heError));
+      heRenderStatus('error', '请求失败，请确认后端服务已启动（端口 8510）', String(heError.message || heError));
     } finally {
       heSetSubmitting(false);
     }

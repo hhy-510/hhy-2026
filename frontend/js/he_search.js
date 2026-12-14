@@ -198,7 +198,7 @@
       console.error('[he-search] 搜索失败：', heError);
       heTotalText.textContent = '搜索失败';
       heResultBox.innerHTML = '<p class="he_listTip he_is-error">搜索失败：' + heEscape(heError.message) +
-        '<br>请确认后端服务已启动（端口 510）</p>';
+        '<br>请确认后端服务已启动（端口 8510）</p>';
     }
   }
 

@@ -96,7 +96,7 @@
     } catch (heError) {
       console.error('[he-hotels] 请求异常：', heError);
       heTotal.textContent = '0';
-      heShowStatus('无法获取酒店列表，请确认后端服务已启动（端口 510）', true);
+      heShowStatus('无法获取酒店列表，请确认后端服务已启动（端口 8510）', true);
     }
   }
 
